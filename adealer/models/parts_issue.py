@@ -175,7 +175,7 @@ class RepairOrderPartsIssue(models.Model):
                 res[product] = rest
         return res
 
-    def _parts_nothing_to_issue_text(self):
+    def _format_parts_nothing_to_issue(self):
         """Чому видавати нічого: немає складських рядків — чи все вже видано / чекає."""
         self.ensure_one()
         if not self._parts_ordered():
@@ -250,8 +250,9 @@ class RepairOrderPartsIssue(models.Model):
         if not back:
             raise UserError(_(
                 "Nothing to return for order %s: every part in the workshop is still needed "
-                "for the order lines. Return is for parts issued beyond the order (the line "
-                "was removed or its quantity reduced).") % self.name)
+                "for the order lines. Return is for parts issued beyond the order: if a part "
+                "is not needed, first reduce its quantity in the order line or remove the "
+                "line, then return it.") % self.name)
         warehouse = self._parts_warehouse()
         zone = self._parts_zone(warehouse)
         ptype = warehouse.int_type_id or self.env['stock.picking.type'].search(

@@ -212,5 +212,5 @@ class RepairOrderBasis(models.Model):
     def _basis_issue_parts(self):
         picking = self._issue_parts_picking()
         if not picking:
-            raise UserError(self._parts_nothing_to_issue_text())
+            raise UserError(self._format_parts_nothing_to_issue())
         return picking

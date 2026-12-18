@@ -237,7 +237,7 @@ class RepairOrderChain(models.Model):
         self.ensure_one()
         picking = self._issue_parts_picking()
         if not picking:
-            raise UserError(self._parts_nothing_to_issue_text())
+            raise UserError(self._format_parts_nothing_to_issue())
         return {
             'type': 'ir.actions.act_window',
             'name': _('Issue parts to the workshop'),
