@@ -14,3 +14,8 @@ def uom_rounding(uom):
         return uom.rounding or 0.01
     digits = uom.env['decimal.precision'].precision_get('Product Unit')
     return 10 ** -digits if digits else 0.01
+
+
+def move_uom_key(env):
+    """Name of the unit field of stock.move: 'product_uom' in Odoo 18-19, 'uom_id' in Odoo 20."""
+    return 'product_uom' if 'product_uom' in env['stock.move']._fields else 'uom_id'
