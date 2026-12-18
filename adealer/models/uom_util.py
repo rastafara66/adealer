@@ -32,3 +32,8 @@ def move_series_vals(env, product):
     if 'name' in move_fields:
         vals['name'] = product.display_name
     return vals
+
+
+def sale_line_uom(line):
+    """Unit of a sale.order.line: 'product_uom' in Odoo 18, 'product_uom_id' in Odoo 19-20."""
+    return line.product_uom_id if 'product_uom_id' in line._fields else line.product_uom
