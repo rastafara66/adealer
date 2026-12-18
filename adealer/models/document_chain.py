@@ -11,6 +11,7 @@ from odoo.exceptions import UserError
 from odoo.tools.float_utils import float_compare
 
 from .error_report import report_errors
+from .uom_util import uom_rounding
 
 
 class AccountMove(models.Model):
@@ -89,7 +90,7 @@ class RepairOrderChain(models.Model):
                 billed[op.product_id] = done - take
                 qty -= take
                 if float_compare(qty, 0.0, precision_rounding=(
-                        op.product_id.uom_id.rounding or 0.01)) <= 0:
+                        uom_rounding(op.product_id.uom_id))) <= 0:
                     continue
             vals = {
                 'product_id': op.product_id.id,

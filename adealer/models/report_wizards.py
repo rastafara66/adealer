@@ -6,6 +6,8 @@ from datetime import datetime, time, timedelta
 from odoo import models, fields, api, _
 from odoo.tools.float_utils import float_is_zero, float_repr as _float_repr
 
+from .uom_util import uom_rounding
+
 
 class PartnerBalanceWizard(models.TransientModel):
     _name = 'partner.balance.wizard'
@@ -399,7 +401,7 @@ class AdealerReportWizard(models.TransientModel):
                 if self.product_id and product != self.product_id:
                     continue
                 i, s_, o = issued.get(product, 0.0), sold.get(product, 0.0), ordered.get(product, 0.0)
-                rnd = product.uom_id.rounding or 0.01
+                rnd = uom_rounding(product.uom_id)
                 if float_is_zero(i - s_, precision_rounding=rnd):
                     continue
                 if i > s_:

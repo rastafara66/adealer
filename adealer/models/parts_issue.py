@@ -26,11 +26,12 @@ from odoo.exceptions import UserError
 from odoo.tools.float_utils import float_compare, float_is_zero
 
 from .res_config_settings import PARAM_SYNC_OFF  # noqa: E402  (вимикач: склад веде інша система)
+from .uom_util import uom_rounding  # noqa: E402  (крок кількості в усіх серіях)
 ZONE_NAME = 'Repair Zone'
 
 
 def _rounding(product):
-    return product.uom_id.rounding or 0.01
+    return uom_rounding(product.uom_id)
 
 
 class RepairOrderPartsIssue(models.Model):
