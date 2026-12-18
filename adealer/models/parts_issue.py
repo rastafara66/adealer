@@ -26,7 +26,7 @@ from odoo.exceptions import UserError
 from odoo.tools.float_utils import float_compare, float_is_zero
 
 from .res_config_settings import PARAM_SYNC_OFF  # noqa: E402  (вимикач: склад веде інша система)
-from .uom_util import move_uom_key, uom_rounding  # noqa: E402  (одиниця виміру в усіх серіях)
+from .uom_util import move_series_vals, uom_rounding  # noqa: E402  (одиниця виміру й рух складу в усіх серіях)
 ZONE_NAME = 'Repair Zone'
 
 
@@ -218,10 +218,10 @@ class RepairOrderPartsIssue(models.Model):
             vals = {
                 'product_id': product.id,
                 'product_uom_qty': qty,
-                move_uom_key(self.env): product.uom_id.id,
                 'location_id': src.id,
                 'location_dest_id': dest.id,
             }
+            vals.update(move_series_vals(self.env, product))
             sol = sale_lines and sale_lines.filtered(lambda l: l.product_id == product)[:1]
             if sol:
                 vals['sale_line_id'] = sol.id

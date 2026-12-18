@@ -122,7 +122,9 @@ class TestPartsIssue(TransactionCase):
         ro = self._order(3)
         self._validate(ro._issue_parts_picking())
         ro.operations.filtered(lambda l: l.product_id == self.part).product_uom_qty = 1
-        ro.state = "under_repair"
+        # Odoo 18-19 закінчують ремонт зі стану «Ремонтується», Odoo 20 — з «Підтверджено»
+        if "under_repair" in ro._fields["state"].get_values(self.env):
+            ro.state = "under_repair"
         action = ro.action_repair_end()
         self.assertEqual(action.get("res_model"), "adealer.parts.excess.wizard",
                          "наряд закрився мовчки з видане понад рядки")
