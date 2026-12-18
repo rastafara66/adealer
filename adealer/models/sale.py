@@ -1,6 +1,8 @@
 from odoo import models, fields, api, _
 from odoo.exceptions import UserError
 
+from .uom_util import sale_line_taxes, sale_line_uom  # sale order line fields in every series
+
 
 class SaleOrder(models.Model):
     _inherit = 'sale.order'
@@ -61,9 +63,9 @@ class SaleOrder(models.Model):
             operations.append((0, 0, {
                 'product_id': line.product_id.id,
                 'product_uom_qty': line.product_uom_qty,
-                'product_uom': line.product_uom_id.id,
+                'product_uom': sale_line_uom(line).id,
                 'price_unit': line.price_unit,
-                'tax_id': [(6, 0, line.tax_ids.ids)],
+                'tax_id': [(6, 0, sale_line_taxes(line).ids)],
                 'currency_id': self.currency_id.id,
             }))
 
@@ -74,6 +76,17 @@ class SaleOrder(models.Model):
             'source_sale_order_id': self.id,
             'operations': operations,
         })
+        # 🔴 Далі запчастини йдуть через наряд: видача в цех і списання видатковою
+        # (18.12.2026). Непроведене відвантаження замовлення лишилось би вічним резервом
+        # і другою дорогою тих самих запчастин зі складу.
+        pending = self.picking_ids.filtered(
+            lambda p: p.picking_type_code == 'outgoing' and p.state not in ('done', 'cancel'))
+        if pending:
+            pending.action_cancel()
+            self.message_post(body=_(
+                "Shipments %(pickings)s cancelled: the parts of this order now go through "
+                "repair order %(repair)s (issue to the workshop and the delivery note).") % {
+                    'pickings': ", ".join(pending.mapped('name')), 'repair': repair.name})
 
         return {
             'type': 'ir.actions.act_window',

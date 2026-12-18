@@ -292,6 +292,7 @@ msgstr "<br/>\n<strong>Pojazd:</strong>"
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_abc_sales
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_advisors
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_gross
+#: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_issued_parts
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_orders
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_purchases
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_repairs
@@ -345,6 +346,13 @@ msgstr "<strong>Klient:</strong>"
 #: model_terms:ir.ui.view,arch_db:adealer.report_repair_order
 msgid "<strong>Date:</strong>"
 msgstr "<strong>Data:</strong>"
+
+#. module: adealer
+#: model_terms:ir.ui.view,arch_db:adealer.view_repair_order_form_inherit_services
+msgid ""
+"<strong>Issued to the workshop beyond the order.</strong>\n"
+"                            These parts will not get into the delivery note: add them to the order lines or return them to the warehouse."
+msgstr "<strong>Wydano na warsztat ponad zamówienie.</strong>\nTe części nie trafią do dokumentu wydania: dodaj je do pozycji zamówienia lub zwróć do magazynu."
 
 #. module: adealer
 #: model_terms:ir.ui.view,arch_db:adealer.report_povernennia
@@ -499,6 +507,7 @@ msgstr "Przyjął(a): _______________"
 #. odoo-python
 #: code:addons/adealer/models/doc_basis.py:0
 #: code:addons/adealer/models/document_chain.py:0
+#: model:ir.model.fields.selection,name:adealer.selection__account_move__repair_doc_kind__services
 msgid "Act"
 msgstr "Protokół"
 
@@ -657,6 +666,7 @@ msgstr "Uzgodnione z klientem"
 #: model:ir.model.fields.selection,name:adealer.selection__partner_address_import_wizard__partner_type__all
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_abc_sales
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_gross
+#: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_issued_parts
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_orders
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_purchases
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_repairs
@@ -832,6 +842,11 @@ msgstr "Przybył"
 #: model_terms:ir.ui.view,arch_db:adealer.res_config_settings_view_form
 msgid "Ask now which version is the latest."
 msgstr "Zapytaj teraz, która wersja jest najnowsza."
+
+#. module: adealer
+#: model:ir.model.fields,help:adealer.field_repair_order__parts_issue_used
+msgid "At least one part of this order was issued to the workshop."
+msgstr "Co najmniej jedną część tego zamówienia wydano na warsztat."
 
 #. module: adealer
 #: model:ir.model.fields,field_description:adealer.field_adealer_service_booking__message_attachment_count
@@ -1068,6 +1083,7 @@ msgstr "Motyw firmowy + menu boczne (sidebar)"
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_advisors
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_gross
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_inactive
+#: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_issued_parts
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_orders
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_purchases
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_repairs
@@ -1279,6 +1295,11 @@ msgstr "Zamknij"
 #: model_terms:ir.ui.view,arch_db:adealer.view_service_campaign_form
 msgid "Close the campaign. Its list stays for reference."
 msgstr "Zamknij akcję. Jej lista zostaje do wglądu."
+
+#. module: adealer
+#: model_terms:ir.ui.view,arch_db:adealer.view_parts_excess_wizard_form
+msgid "Close the window and fix the order first."
+msgstr "Najpierw zamknij okno i popraw zamówienie."
 
 #. module: adealer
 #: model:ir.model.fields.selection,name:adealer.selection__dealer_service_campaign__state__closed
@@ -1648,6 +1669,7 @@ msgstr "Utwórz zamówienie sprzedaży, w które zamienia się to zgłoszenie. J
 #: model:ir.model.fields,field_description:adealer.field_adealer_error_report__create_uid
 #: model:ir.model.fields,field_description:adealer.field_adealer_lost_demand__create_uid
 #: model:ir.model.fields,field_description:adealer.field_adealer_part_analog_group__create_uid
+#: model:ir.model.fields,field_description:adealer.field_adealer_parts_excess_wizard__create_uid
 #: model:ir.model.fields,field_description:adealer.field_adealer_repair_stage__create_uid
 #: model:ir.model.fields,field_description:adealer.field_adealer_repair_stage_history__create_uid
 #: model:ir.model.fields,field_description:adealer.field_adealer_repair_type__create_uid
@@ -1688,6 +1710,7 @@ msgstr "Utworzył(a)"
 #: model:ir.model.fields,field_description:adealer.field_adealer_error_report__create_date
 #: model:ir.model.fields,field_description:adealer.field_adealer_lost_demand__create_date
 #: model:ir.model.fields,field_description:adealer.field_adealer_part_analog_group__create_date
+#: model:ir.model.fields,field_description:adealer.field_adealer_parts_excess_wizard__create_date
 #: model:ir.model.fields,field_description:adealer.field_adealer_repair_stage__create_date
 #: model:ir.model.fields,field_description:adealer.field_adealer_repair_stage_history__create_date
 #: model:ir.model.fields,field_description:adealer.field_adealer_repair_type__create_date
@@ -1799,6 +1822,7 @@ msgstr "Waluta cen."
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_abc_sales
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_gross
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_inactive
+#: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_issued_parts
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_orders
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_repairs
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_sales
@@ -2032,6 +2056,7 @@ msgstr "Wydano klientowi"
 #: code:addons/adealer/models/doc_basis.py:0
 #: code:addons/adealer/models/document_chain.py:0
 #: model:ir.actions.report,name:adealer.action_report_vydatkova
+#: model:ir.model.fields.selection,name:adealer.selection__account_move__repair_doc_kind__goods
 msgid "Delivery note"
 msgstr "Dokument wydania"
 
@@ -2039,6 +2064,12 @@ msgstr "Dokument wydania"
 #: model_terms:ir.ui.view,arch_db:adealer.report_vydatkova
 msgid "Delivery note No."
 msgstr "Dokument wydania nr"
+
+#. module: adealer
+#: model:ir.model.fields,field_description:adealer.field_res_config_settings__adealer_parts_stock_sync
+#: model_terms:ir.ui.view,arch_db:adealer.res_config_settings_view_form
+msgid "Delivery notes write parts off the stock"
+msgstr "Dokumenty wydania zdejmują części ze stanu"
 
 #. module: adealer
 #: model:ir.model.fields,help:adealer.field_adealer_doc_chain_line__level
@@ -2084,6 +2115,11 @@ msgid "Diesel"
 msgstr "Diesel"
 
 #. module: adealer
+#: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_issued_parts
+msgid "Difference"
+msgstr "Różnica"
+
+#. module: adealer
 #. odoo-python
 #: code:addons/adealer/models/addon_hint.py:0
 msgid ""
@@ -2122,6 +2158,7 @@ msgstr "Rabat na wierszu, w procentach."
 #: model:ir.model.fields,field_description:adealer.field_adealer_lost_demand__display_name
 #: model:ir.model.fields,field_description:adealer.field_adealer_mechanic_output_report__display_name
 #: model:ir.model.fields,field_description:adealer.field_adealer_part_analog_group__display_name
+#: model:ir.model.fields,field_description:adealer.field_adealer_parts_excess_wizard__display_name
 #: model:ir.model.fields,field_description:adealer.field_adealer_repair_stage__display_name
 #: model:ir.model.fields,field_description:adealer.field_adealer_repair_stage_history__display_name
 #: model:ir.model.fields,field_description:adealer.field_adealer_repair_type__display_name
@@ -2201,6 +2238,12 @@ msgstr "Powiązanie „na podstawie”"
 #: model:ir.model.fields,field_description:adealer.field_adealer_doc_link__child_time
 msgid "Document moment"
 msgstr "Moment dokumentu"
+
+#. module: adealer
+#: model:ir.model.fields,field_description:adealer.field_account_bank_statement_line__repair_doc_kind
+#: model:ir.model.fields,field_description:adealer.field_account_move__repair_doc_kind
+msgid "Document of the order"
+msgstr "Dokument zamówienia"
 
 #. module: adealer
 #: model:ir.model.fields,field_description:adealer.field_dealer_organization__prefix
@@ -2479,11 +2522,37 @@ msgid "Every status change: when and by whom."
 msgstr "Każda zmiana statusu: kiedy i przez kogo."
 
 #. module: adealer
+#. odoo-python
+#: code:addons/adealer/models/parts_issue.py:0
+msgid ""
+"Every stock part of order %(name)s is already issued or waiting in transfer "
+"%(pickings)s. Validate that transfer; to issue more, increase the quantity "
+"in the order line first."
+msgstr "Wszystkie magazynowe części zamówienia %(name)s są już wydane lub czekają w przesunięciu %(pickings)s. Zatwierdź to przesunięcie; aby wydać więcej, najpierw zwiększ ilość w pozycji zamówienia."
+
+#. module: adealer
+#. odoo-python
+#: code:addons/adealer/models/parts_issue.py:0
+msgid ""
+"Every stock part of order %s is already issued to the workshop. To issue "
+"more, increase the quantity in the order line first."
+msgstr "Wszystkie magazynowe części zamówienia %s są już wydane na warsztat. Aby wydać więcej, najpierw zwiększ ilość w pozycji zamówienia."
+
+#. module: adealer
 #: model:res.groups,comment:adealer.group_adealer_manager
 msgid ""
 "Everything a user can do, plus reference data, settings, imports and "
 "settlement reports."
 msgstr "Wszystko, co może użytkownik, plus słowniki, ustawienia, importy i raporty rozrachunków."
+
+#. module: adealer
+#. odoo-python
+#: code:addons/adealer/models/document_chain.py:0
+msgid ""
+"Everything on order %(name)s for the '%(label)s' document is already in its "
+"documents: %(docs)s. A second document would sell the same lines twice. To "
+"sell more, add the lines to the order first."
+msgstr "Wszystko z zamówienia %(name)s dla dokumentu „%(label)s” jest już w jego dokumentach: %(docs)s. Drugi dokument sprzedałby te same pozycje dwa razy. Aby sprzedać więcej, najpierw dodaj pozycje do zamówienia."
 
 #. module: adealer
 #: model:ir.model.fields,help:adealer.field_adealer_error_report__payload
@@ -2552,6 +2621,17 @@ msgstr "Znajdź pojazd"
 #: model:ir.model.fields,field_description:adealer.field_adealer_error_report__fingerprint
 msgid "Fingerprint"
 msgstr "Odcisk"
+
+#. module: adealer
+#: model_terms:ir.ui.view,arch_db:adealer.view_parts_excess_wizard_form
+msgid "Finish anyway"
+msgstr "Zakończ mimo to"
+
+#. module: adealer
+#: model_terms:ir.ui.view,arch_db:adealer.view_parts_excess_wizard_form
+msgid ""
+"Finish the repair order as it is; the extra parts stay in the workshop."
+msgstr "Zakończ zamówienie naprawy w obecnym stanie; nadmiarowe części zostają na warsztacie."
 
 #. module: adealer
 #: model:ir.model.fields,help:adealer.field_adealer_report_wizard__date_from
@@ -2657,6 +2737,7 @@ msgstr "Rodzaj skrzyni biegów."
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_advisors
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_gross
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_inactive
+#: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_issued_parts
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_orders
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_purchases
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_repairs
@@ -2666,6 +2747,18 @@ msgstr "Rodzaj skrzyni biegów."
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_turnover
 msgid "Generate"
 msgstr "Generuj"
+
+#. module: adealer
+#: model_terms:ir.ui.view,arch_db:adealer.view_parts_excess_wizard_form
+msgid ""
+"Go back and add the parts to the order lines, or use \"Return parts to stock\" on the order.\n"
+"                    Finish anyway only if this is intended."
+msgstr "Wróć i dodaj części do pozycji zamówienia albo użyj „Zwróć części na stan” w zamówieniu.\nKończ mimo to tylko wtedy, gdy jest to zamierzone."
+
+#. module: adealer
+#: model_terms:ir.ui.view,arch_db:adealer.view_parts_excess_wizard_form
+msgid "Go back to the order"
+msgstr "Wróć do zamówienia"
 
 #. module: adealer
 #: model:ir.model.fields,help:adealer.field_repair_line__product_type
@@ -2959,6 +3052,7 @@ msgstr "Wodór"
 #: model:ir.model.fields,field_description:adealer.field_adealer_lost_demand__id
 #: model:ir.model.fields,field_description:adealer.field_adealer_mechanic_output_report__id
 #: model:ir.model.fields,field_description:adealer.field_adealer_part_analog_group__id
+#: model:ir.model.fields,field_description:adealer.field_adealer_parts_excess_wizard__id
 #: model:ir.model.fields,field_description:adealer.field_adealer_repair_stage__id
 #: model:ir.model.fields,field_description:adealer.field_adealer_repair_stage_history__id
 #: model:ir.model.fields,field_description:adealer.field_adealer_repair_type__id
@@ -3141,6 +3235,11 @@ msgid "In stock"
 msgstr "W magazynie"
 
 #. module: adealer
+#: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_issued_parts
+msgid "In the order"
+msgstr "W zamówieniu"
+
+#. module: adealer
 #: model:ir.model.fields.selection,name:adealer.selection__dealer_car__status__in_transit
 msgid "In transit"
 msgstr "W drodze"
@@ -3234,6 +3333,11 @@ msgid "Invoice"
 msgstr "Faktura"
 
 #. module: adealer
+#: model:ir.model.fields.selection,name:adealer.selection__account_move__repair_doc_kind__proforma
+msgid "Invoice (proforma)"
+msgstr "Faktura (proforma)"
+
+#. module: adealer
 #: model:ir.model.fields,field_description:adealer.field_repair_order__invoice_count
 msgid "Invoice Count"
 msgstr "Liczba faktur"
@@ -3287,9 +3391,36 @@ msgid "Issue parts to the workshop"
 msgstr "Wydanie części na warsztat"
 
 #. module: adealer
+#: model:ir.model.fields,field_description:adealer.field_repair_line__qty_issued
+#: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_issued_parts
+msgid "Issued"
+msgstr "Wydano"
+
+#. module: adealer
 #: model_terms:ir.ui.view,arch_db:adealer.report_invoice_pay
 msgid "Issued by: _______________"
 msgstr "Wystawił(a): _______________"
+
+#. module: adealer
+#: model:ir.actions.act_window,name:adealer.action_report_ready_issued_parts
+#: model:ir.model.fields.selection,name:adealer.selection__adealer_report_wizard__report_type__issued_parts
+#: model:ir.ui.menu,name:adealer.menu_ready_issued_parts
+#: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_issued_parts
+msgid "Issued parts not sold"
+msgstr "Wydane części niesprzedane"
+
+#. module: adealer
+#: model:ir.model.fields,help:adealer.field_repair_line__qty_issued
+msgid ""
+"Issued to the workshop for this order (parts only). Several lines of the "
+"same part share the total in line order."
+msgstr "Wydano na warsztat dla tego zamówienia (tylko części). Kilka pozycji tej samej części dzieli sumę w kolejności pozycji."
+
+#. module: adealer
+#. odoo-python
+#: code:addons/adealer/models/report_wizards.py:0
+msgid "Issued, not sold: %s"
+msgstr "Wydano, nie sprzedano: %s"
 
 #. module: adealer
 #: model:ir.model,name:adealer.model_account_move
@@ -3336,6 +3467,7 @@ msgstr "Wiersze robocizny zlecenia naprawy."
 #: model:ir.model.fields,field_description:adealer.field_adealer_error_report__write_uid
 #: model:ir.model.fields,field_description:adealer.field_adealer_lost_demand__write_uid
 #: model:ir.model.fields,field_description:adealer.field_adealer_part_analog_group__write_uid
+#: model:ir.model.fields,field_description:adealer.field_adealer_parts_excess_wizard__write_uid
 #: model:ir.model.fields,field_description:adealer.field_adealer_repair_stage__write_uid
 #: model:ir.model.fields,field_description:adealer.field_adealer_repair_stage_history__write_uid
 #: model:ir.model.fields,field_description:adealer.field_adealer_repair_type__write_uid
@@ -3376,6 +3508,7 @@ msgstr "Ostatnio aktualizowane przez"
 #: model:ir.model.fields,field_description:adealer.field_adealer_error_report__write_date
 #: model:ir.model.fields,field_description:adealer.field_adealer_lost_demand__write_date
 #: model:ir.model.fields,field_description:adealer.field_adealer_part_analog_group__write_date
+#: model:ir.model.fields,field_description:adealer.field_adealer_parts_excess_wizard__write_date
 #: model:ir.model.fields,field_description:adealer.field_adealer_repair_stage__write_date
 #: model:ir.model.fields,field_description:adealer.field_adealer_repair_stage_history__write_date
 #: model:ir.model.fields,field_description:adealer.field_adealer_repair_type__write_date
@@ -4095,6 +4228,16 @@ msgstr "Na podstawie %(name)s nic się nie tworzy.\n\nTo celowe: łańcuch biegn
 
 #. module: adealer
 #. odoo-python
+#: code:addons/adealer/models/parts_issue.py:0
+msgid ""
+"Nothing to return for order %s: every part in the workshop is still needed "
+"for the order lines. Return is for parts issued beyond the order: if a part "
+"is not needed, first reduce its quantity in the order line or remove the "
+"line, then return it."
+msgstr "Nie ma nic do zwrotu dla zamówienia %s: wszystkie części na warsztacie są nadal potrzebne do pozycji zamówienia. Zwrot dotyczy części wydanych ponad zamówienie: jeśli część nie jest potrzebna, najpierw zmniejsz jej ilość w pozycji zamówienia lub usuń pozycję, a potem ją zwróć."
+
+#. module: adealer
+#. odoo-python
 #: code:addons/adealer/models/doc_basis.py:0
 msgid ""
 "Nothing was created — the basis document is empty. Fill in its lines first."
@@ -4290,6 +4433,7 @@ msgid "Open document"
 msgstr "Otwórz dokument"
 
 #. module: adealer
+#: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_issued_parts
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_orders
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_repairs
 msgid "Open order"
@@ -4318,6 +4462,7 @@ msgstr "Otwórz pojazd klienta zarejestrowany przy wydaniu."
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_abc_sales
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_gross
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_inactive
+#: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_issued_parts
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_orders
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_purchases
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_repairs
@@ -4453,6 +4598,7 @@ msgstr "Opcje w wersji wyposażenia"
 #: model:ir.model.fields,field_description:adealer.field_adealer_repair_stage__sequence
 #: model:ir.model.fields,field_description:adealer.field_adealer_repair_stage_history__repair_id
 #: model:ir.model.fields,field_description:adealer.field_dealer_service_campaign_line__repair_order_id
+#: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_issued_parts
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_orders
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_purchases
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_repairs
@@ -4478,8 +4624,7 @@ msgstr "Z tego zgłoszenia utworzono już zamówienie %s. Otwórz je przyciskiem
 
 #. module: adealer
 #. odoo-python
-#: code:addons/adealer/models/doc_basis.py:0
-#: code:addons/adealer/models/document_chain.py:0
+#: code:addons/adealer/models/parts_issue.py:0
 msgid ""
 "Order %s has no stock parts to issue. Fill in the parts lines with stocked "
 "products first."
@@ -4654,6 +4799,11 @@ msgid "Parent Model"
 msgstr "Model nadrzędny"
 
 #. module: adealer
+#: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_issued_parts
+msgid "Part"
+msgstr "Część"
+
+#. module: adealer
 #: model:ir.model.fields,field_description:adealer.field_fleet_vehicle__partner_id
 #: model:ir.model.fields,field_description:adealer.field_maintenance_request__partner_id
 msgid "Partner"
@@ -4750,9 +4900,40 @@ msgstr "Części dotarły. Zamówienie %(order)s jest skompletowane i można je 
 
 #. module: adealer
 #. odoo-python
+#: code:addons/adealer/models/parts_issue.py:0
+#: model:ir.model,name:adealer.model_adealer_parts_excess_wizard
+#: model:ir.model.fields,field_description:adealer.field_repair_order__parts_excess_note
+#: model_terms:ir.ui.view,arch_db:adealer.view_parts_excess_wizard_form
+msgid "Parts issued beyond the order"
+msgstr "Części wydane ponad zamówienie"
+
+#. module: adealer
+#. odoo-python
 #: code:addons/adealer/models/dashboard.py:0
 msgid "Parts issued in period"
 msgstr "Części wydane w okresie"
+
+#. module: adealer
+#: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_issued_parts
+msgid ""
+"Parts issued to the workshop for a repair order and not sold in its delivery notes, and the other way round.\n"
+"                        The period selects the repair order date; issues and sales are taken as of now."
+msgstr "Części wydane na warsztat dla zamówienia naprawy i niesprzedane w jego dokumentach wydania, i odwrotnie.\nOkres wybiera datę zamówienia naprawy; wydania i sprzedaż są brane według stanu na teraz."
+
+#. module: adealer
+#: model:ir.model.fields,help:adealer.field_repair_order__parts_excess_note
+msgid ""
+"Parts issued to the workshop for this order in a larger quantity than the "
+"order lines have. They will not get into the delivery note: add them to the "
+"order or return them to the warehouse."
+msgstr "Części wydane na warsztat dla tego zamówienia w większej ilości, niż mają pozycje zamówienia. Nie trafią do dokumentu wydania: dodaj je do zamówienia lub zwróć do magazynu."
+
+#. module: adealer
+#: model:ir.model.fields,help:adealer.field_adealer_parts_excess_wizard__note
+msgid ""
+"Parts issued to the workshop in a larger quantity than the order lines have."
+" Without a fix they stay in the workshop unsold."
+msgstr "Części wydane na warsztat w większej ilości, niż mają pozycje zamówienia. Bez poprawki zostaną na warsztacie niesprzedane."
 
 #. module: adealer
 #: model:ir.model.fields,help:adealer.field_repair_order__part_line_ids
@@ -4775,6 +4956,11 @@ msgstr "Sprzedaż części w okresie"
 #: model:ir.model.fields,help:adealer.field_adealer_part_analog_group__product_ids
 msgid "Parts that can replace each other."
 msgstr "Części, które mogą się wzajemnie zastępować."
+
+#. module: adealer
+#: model:ir.model.fields,field_description:adealer.field_repair_order__parts_issue_used
+msgid "Parts were issued to the workshop"
+msgstr "Części wydano na warsztat"
 
 #. module: adealer
 #: model:ir.model.fields,field_description:adealer.field_adealer_error_report__payload
@@ -4825,6 +5011,7 @@ msgstr "Wykonawca: _______________"
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_abc_sales
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_advisors
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_gross
+#: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_issued_parts
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_orders
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_purchases
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_repairs
@@ -4902,6 +5089,14 @@ msgstr "Zaksięguj"
 #: model_terms:ir.ui.view,arch_db:adealer.view_account_move_realiz_search
 msgid "Posted"
 msgstr "Zaksięgowano"
+
+#. module: adealer
+#: model_terms:ir.ui.view,arch_db:adealer.res_config_settings_view_form
+msgid ""
+"Posting a delivery note of a repair order takes its parts off the stock: "
+"first those issued to the workshop for the order, the rest from the "
+"warehouse. Turn off only if another system keeps the stock."
+msgstr "Zatwierdzenie dokumentu wydania zamówienia naprawy zdejmuje jego części ze stanu: najpierw wydane na warsztat dla zamówienia, resztę z magazynu. Wyłączaj tylko wtedy, gdy stan prowadzi inny system."
 
 #. module: adealer
 #: model:ir.actions.report,name:adealer.action_report_dovirenist
@@ -5126,6 +5321,16 @@ msgid "Qty"
 msgstr "Ilość"
 
 #. module: adealer
+#: model:ir.model.fields,field_description:adealer.field_adealer_report_wizard_line__qty2
+msgid "Qty 2"
+msgstr "Il. 2"
+
+#. module: adealer
+#: model:ir.model.fields,field_description:adealer.field_adealer_report_wizard_line__qty3
+msgid "Qty 3"
+msgstr "Il. 3"
+
+#. module: adealer
 #. odoo-python
 #: code:addons/adealer/models/dashboard.py:0
 msgid "Qty on hand"
@@ -5345,6 +5550,7 @@ msgstr "Historia etapów zlecenia naprawy"
 #. module: adealer
 #. odoo-python
 #: code:addons/adealer/models/sale.py:0
+#: model:ir.model.fields,field_description:adealer.field_adealer_parts_excess_wizard__repair_ids
 #: model:ir.model.fields,field_description:adealer.field_fleet_vehicle__repair_order_ids
 #: model_terms:ir.ui.view,arch_db:adealer.sale_view_order_form_inherit
 #: model_terms:ir.ui.view,arch_db:adealer.view_fleet_vehicle_form_service
@@ -5492,6 +5698,24 @@ msgid "Return note No."
 msgstr "Dokument zwrotu nr"
 
 #. module: adealer
+#: model_terms:ir.ui.view,arch_db:adealer.view_repair_order_form_inherit
+msgid "Return parts to stock"
+msgstr "Zwróć części na stan"
+
+#. module: adealer
+#. odoo-python
+#: code:addons/adealer/models/parts_issue.py:0
+msgid "Return parts to the warehouse"
+msgstr "Zwróć części do magazynu"
+
+#. module: adealer
+#: model_terms:ir.ui.view,arch_db:adealer.view_repair_order_form_inherit
+msgid ""
+"Return to the warehouse the parts issued to the workshop beyond what the "
+"order lines still need (a line was removed or its quantity reduced)."
+msgstr "Zwróć do magazynu części wydane na warsztat ponad to, czego pozycje zamówienia jeszcze potrzebują (pozycję usunięto lub zmniejszono ilość)."
+
+#. module: adealer
 #: model_terms:ir.ui.view,arch_db:adealer.report_povernennia
 msgid "Returned by: _______________"
 msgstr "Zwrócił(a): _______________"
@@ -5634,6 +5858,11 @@ msgstr "Druga kwota; jej znaczenie zależy od raportu (koszt, marża, udział)."
 #: model:ir.model.fields,help:adealer.field_adealer_report_wizard_line__ref2
 msgid "Second column of the report; its meaning depends on the report."
 msgstr "Druga kolumna raportu; jej znaczenie zależy od raportu."
+
+#. module: adealer
+#: model:ir.model.fields,help:adealer.field_adealer_report_wizard_line__qty2
+msgid "Second quantity; its meaning depends on the report (issued)."
+msgstr "Druga ilość; jej znaczenie zależy od raportu (wydano)."
 
 #. module: adealer
 #: model:ir.model.fields.selection,name:adealer.selection__dealer_car__body_type__sedan
@@ -5884,6 +6113,14 @@ msgstr "Udostępnij"
 
 #. module: adealer
 #. odoo-python
+#: code:addons/adealer/models/sale.py:0
+msgid ""
+"Shipments %(pickings)s cancelled: the parts of this order now go through "
+"repair order %(repair)s (issue to the workshop and the delivery note)."
+msgstr "Wysyłki %(pickings)s anulowane: części tego zamówienia idą teraz przez zamówienie naprawy %(repair)s (wydanie na warsztat i dokument wydania)."
+
+#. module: adealer
+#. odoo-python
 #: code:addons/adealer/models/document_chain.py:0
 #: model:ir.model.fields,field_description:adealer.field_repair_order__picking_ids
 #: model_terms:ir.ui.view,arch_db:adealer.view_repair_order_form_inherit
@@ -5997,7 +6234,9 @@ msgid "Sliding door"
 msgstr "Drzwi przesuwne"
 
 #. module: adealer
+#: model:ir.model.fields,field_description:adealer.field_repair_line__qty_sold
 #: model:ir.model.fields.selection,name:adealer.selection__dealer_car__status__sold
+#: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_issued_parts
 msgid "Sold"
 msgstr "Sprzedane"
 
@@ -6005,6 +6244,18 @@ msgstr "Sprzedane"
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_turnover
 msgid "Sold for the period"
 msgstr "Sprzedano w okresie"
+
+#. module: adealer
+#: model:ir.model.fields,help:adealer.field_repair_line__qty_sold
+msgid ""
+"Sold in posted delivery notes of this order, less credit notes (parts only)."
+msgstr "Sprzedano w zatwierdzonych dokumentach wydania tego zamówienia, minus korekty (tylko części)."
+
+#. module: adealer
+#. odoo-python
+#: code:addons/adealer/models/report_wizards.py:0
+msgid "Sold, not issued: %s"
+msgstr "Sprzedano, nie wydano: %s"
 
 #. module: adealer
 #: model:ir.model.fields,field_description:adealer.field_adealer_doc_basis__source_model
@@ -6085,6 +6336,7 @@ msgstr "Wyciąg"
 #: model_terms:ir.ui.view,arch_db:adealer.view_dealer_car_search
 #: model_terms:ir.ui.view,arch_db:adealer.view_purchase_order_journal_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_repair_order_journal_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_issued_parts
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_orders
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_repairs
 #: model_terms:ir.ui.view,arch_db:adealer.view_sale_order_journal_list
@@ -6532,6 +6784,11 @@ msgid "The order that closed the vehicle campaign"
 msgstr "Zlecenie, które zamknęło akcję dla pojazdu"
 
 #. module: adealer
+#: model:ir.model.fields,help:adealer.field_adealer_parts_excess_wizard__repair_ids
+msgid "The orders being finished."
+msgstr "Kończone zamówienia."
+
+#. module: adealer
 #: model:ir.model.fields,help:adealer.field_fleet_vehicle__partner_id
 msgid "The owner of the vehicle."
 msgstr "Właściciel pojazdu."
@@ -6732,6 +6989,13 @@ msgid "The works were carried out in full. The customer has no claims."
 msgstr "Prace wykonano w pełnym zakresie. Zleceniodawca nie ma zastrzeżeń."
 
 #. module: adealer
+#: model_terms:ir.ui.view,arch_db:adealer.view_parts_excess_wizard_form
+msgid ""
+"These parts were issued to the workshop in a larger quantity than the order lines have.\n"
+"                    The delivery note sells only the order lines, so the rest stays in the workshop unsold."
+msgstr "Te części wydano na warsztat w większej ilości, niż mają pozycje zamówienia.\nDokument wydania sprzedaje tylko pozycje zamówienia, więc reszta zostanie na warsztacie niesprzedana."
+
+#. module: adealer
 #: model:ir.model.fields,help:adealer.field_adealer_report_wizard_line__amount3
 msgid "Third amount; its meaning depends on the report."
 msgstr "Trzecia kwota; jej znaczenie zależy od raportu."
@@ -6740,6 +7004,11 @@ msgstr "Trzecia kwota; jej znaczenie zależy od raportu."
 #: model:ir.model.fields,help:adealer.field_adealer_report_wizard_line__ref3
 msgid "Third column of the report; its meaning depends on the report."
 msgstr "Trzecia kolumna raportu; jej znaczenie zależy od raportu."
+
+#. module: adealer
+#: model:ir.model.fields,help:adealer.field_adealer_report_wizard_line__qty3
+msgid "Third quantity; its meaning depends on the report (sold)."
+msgstr "Trzecia ilość; jej znaczenie zależy od raportu (sprzedano)."
 
 #. module: adealer
 #: model:ir.model.fields,help:adealer.field_account_bank_statement_line__is_vehicle_sale
@@ -7563,6 +7832,11 @@ msgid ""
 msgstr "Co otwierać po zalogowaniu dla bieżącego użytkownika: warsztat — kalendarz, salon — pojazdy, kierownik — raporty"
 
 #. module: adealer
+#: model:ir.model.fields,field_description:adealer.field_adealer_parts_excess_wizard__note
+msgid "What was issued beyond the order"
+msgstr "Co wydano ponad zamówienie"
+
+#. module: adealer
 #: model:ir.model.fields,help:adealer.field_partner_balance_wizard_line__opening
 msgid "What was owed at the start of the period."
 msgstr "Saldo na początek okresu."
@@ -7580,6 +7854,16 @@ msgstr "Co robiłeś, gdy to się stało? Wysyłane tak, jak wpisano — nie wkl
 #: model_terms:ir.ui.view,arch_db:adealer.view_service_booking_list
 msgid "When"
 msgstr "Kiedy"
+
+#. module: adealer
+#: model:ir.model.fields,help:adealer.field_res_config_settings__adealer_parts_stock_sync
+msgid ""
+"When a delivery note of a repair order is posted, its parts leave the stock:"
+" first those issued to the workshop for this order, the rest from the "
+"warehouse. Resetting or cancelling the delivery note brings them back. Turn "
+"off only if another system keeps the stock (for example, a base migrated "
+"with summary stock entries)."
+msgstr "Po zatwierdzeniu dokumentu wydania zamówienia naprawy jego części schodzą ze stanu: najpierw wydane na warsztat dla tego zamówienia, reszta z magazynu. Przywrócenie dokumentu wydania do wersji roboczej lub jego anulowanie przywraca je. Wyłączaj tylko wtedy, gdy stan prowadzi inny system (na przykład baza przeniesiona ze zbiorczymi zapisami magazynowymi)."
 
 #. module: adealer
 #: model:ir.model.fields,help:adealer.field_res_config_settings__adealer_autopost_docs
@@ -7708,6 +7992,14 @@ msgid ""
 "Which dashboard tab opens first. A workshop wants Service, a showroom wants "
 "Showroom — the tab used to be fixed in the code."
 msgstr "Która karta pulpitu otwiera się pierwsza. Warsztat chce Serwis, salon chce Salon — wcześniej karta była zapisana na stałe w kodzie."
+
+#. module: adealer
+#: model:ir.model.fields,help:adealer.field_account_bank_statement_line__repair_doc_kind
+#: model:ir.model.fields,help:adealer.field_account_move__repair_doc_kind
+msgid ""
+"Which document of the repair order this is. A proforma invoice does not sell"
+" anything until posted; a delivery note sells the parts."
+msgstr "Jaki to dokument zamówienia naprawy. Faktura proforma niczego nie sprzedaje, dopóki nie zostanie zatwierdzona; dokument wydania sprzedaje części."
 
 #. module: adealer
 #: model:ir.model.fields,help:adealer.field_adealer_doc_basis__target
@@ -8138,6 +8430,12 @@ msgstr "Pojazd"
 #: code:addons/adealer/models/report_wizards.py:0
 msgid "vehicles: %d"
 msgstr "pojazdów: %d"
+
+#. module: adealer
+#. odoo-python
+#: code:addons/adealer/models/parts_issue.py:0
+msgid "• %(product)s: issued %(issued)s, in the order %(ordered)s"
+msgstr "• %(product)s: wydano %(issued)s, w zamówieniu %(ordered)s"
 
 #. module: adealer
 #. odoo-python
