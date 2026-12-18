@@ -25,11 +25,7 @@ from odoo import models, fields, api, _
 from odoo.exceptions import UserError
 from odoo.tools.float_utils import float_compare, float_is_zero
 
-#: Параметр системи: склад НЕ вирівнюється до видаткових. Зберігаємо ІНВЕРТОВАНО —
-#: «параметра немає» означає «увімкнено» (як підказки): база, оновлена зі старої
-#: версії, отримує виправлення сама. Вимикають там, де склад веде інша система
-#: (база, перенесена з 1С зведеними записами складу).
-PARAM_SYNC_OFF = 'adealer.parts_stock_sync_off'
+from .res_config_settings import PARAM_SYNC_OFF  # noqa: E402  (вимикач: склад веде інша система)
 ZONE_NAME = 'Repair Zone'
 
 

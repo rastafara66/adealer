@@ -3,13 +3,16 @@
 from odoo import api, fields, models, _
 
 from .error_report import DEFAULT_URL, PARAM_CONSENT, PARAM_URL
-from .parts_issue import PARAM_SYNC_OFF
 
 # Той самий ключ, що й `addon_hint.PARAM_HIDE`, але НЕ імпортований звідти:
 # `res_config_settings` завантажується першим, і будь-який імпорт з `addon_hint`
 # витягнув би його моделі-розширення в реєстр раніше за `dealer.car`, який вони
 # розширюють, — Odoo 19 падає на цьому з «Model 'dealer.car' does not exist».
 PARAM_HIDE_HINTS = 'adealer.hide_addon_hints'
+#: Видаткові наряду НЕ списують запчастини (parts_issue). Інвертовано: «немає» = увімкнено.
+#: 🔴 Живе тут, а не в parts_issue: імпорт parts_issue звідси підвантажував його раніше за
+#: service.py, і Odoo 19 не знаходив модель repair.line (18.12.2026).
+PARAM_SYNC_OFF = 'adealer.parts_stock_sync_off'
 
 # Home page користувача -> дія (res.users.action_id)
 HOME_ACTIONS = {
