@@ -1,7 +1,7 @@
 from odoo import models, fields, api, _
 from odoo.exceptions import UserError
 
-from .uom_util import sale_line_uom  # unit of a sale order line in every series
+from .uom_util import sale_line_taxes, sale_line_uom  # sale order line fields in every series
 
 
 class SaleOrder(models.Model):
@@ -65,7 +65,7 @@ class SaleOrder(models.Model):
                 'product_uom_qty': line.product_uom_qty,
                 'product_uom': sale_line_uom(line).id,
                 'price_unit': line.price_unit,
-                'tax_id': [(6, 0, line.tax_ids.ids)],
+                'tax_id': [(6, 0, sale_line_taxes(line).ids)],
                 'currency_id': self.currency_id.id,
             }))
 
