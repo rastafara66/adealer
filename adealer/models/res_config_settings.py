@@ -9,6 +9,10 @@ from .error_report import DEFAULT_URL, PARAM_CONSENT, PARAM_URL
 # витягнув би його моделі-розширення в реєстр раніше за `dealer.car`, який вони
 # розширюють, — Odoo 19 падає на цьому з «Model 'dealer.car' does not exist».
 PARAM_HIDE_HINTS = 'adealer.hide_addon_hints'
+#: Видаткові наряду НЕ списують запчастини (parts_issue). Інвертовано: «немає» = увімкнено.
+#: 🔴 Живе тут, а не в parts_issue: імпорт parts_issue звідси підвантажував його раніше за
+#: service.py, і Odoo 19 не знаходив модель repair.line (18.12.2026).
+PARAM_SYNC_OFF = 'adealer.parts_stock_sync_off'
 
 # Home page користувача -> дія (res.users.action_id)
 HOME_ACTIONS = {
@@ -91,6 +95,13 @@ class ResConfigSettings(models.TransientModel):
         help="What to open after login for the CURRENT user. Automatic: a "
              "manager gets the 3A-dealer Home dashboard, an accountant gets the "
              "accounting app's home page if one is installed.")
+    adealer_parts_stock_sync = fields.Boolean(
+        string="Delivery notes write parts off the stock",
+        help="When a delivery note of a repair order is posted, its parts leave the stock: "
+             "first those issued to the workshop for this order, the rest from the warehouse. "
+             "Resetting or cancelling the delivery note brings them back. Turn off only if "
+             "another system keeps the stock (for example, a base migrated with summary "
+             "stock entries).")
     adealer_autopost_docs = fields.Boolean(
         string="Auto-invoice when the repair order is done",
         help="When a repair order moves to \"Repaired\", automatically create and post "
@@ -154,6 +165,8 @@ class ResConfigSettings(models.TransientModel):
         ICP.set_str('adealer.sidebar_enabled', self.adealer_sidebar_enabled)
         ICP.set_str('adealer.brand_logo_default', self.adealer_brand_logo_default)
         ICP.set_str('adealer.autopost_repair_docs', self.adealer_autopost_docs)
+        # Інвертовано: «параметра немає» = увімкнено (parts_issue.PARAM_SYNC_OFF).
+        ICP.set_str(PARAM_SYNC_OFF, not self.adealer_parts_stock_sync)
         ICP.set_str('adealer.dashboard_default_tab', self.adealer_dashboard_tab or 'showroom')
         # Зберігаємо ІНВЕРТОВАНО (hide_*): «параметра немає» має означати
         # «підказки показуються». Прямий прапорець показу зробив би кожну базу,
@@ -189,6 +202,7 @@ class ResConfigSettings(models.TransientModel):
             'adealer_brand_logo_default': ICP.get_str('adealer.brand_logo_default', 'True') in ('True', 'true', '1', True),
             'adealer_lang': self.env.user.lang,
             'adealer_autopost_docs': ICP.get_str('adealer.autopost_repair_docs') in ('True', 'true', '1', True),
+            'adealer_parts_stock_sync': ICP.get_str(PARAM_SYNC_OFF) not in ('True', 'true', '1'),
             'adealer_dashboard_tab': ICP.get_str('adealer.dashboard_default_tab', 'showroom'),
             'adealer_addon_hints': not (
                 ICP.get_str(PARAM_HIDE_HINTS) in ('True', 'true', '1', True)),

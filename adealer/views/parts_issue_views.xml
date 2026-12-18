@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Закриття наряду, коли в цех видано більше, ніж є в рядках наряду (18.12.2026). -->
+    <record id="view_parts_excess_wizard_form" model="ir.ui.view">
+        <field name="name">adealer.parts.excess.wizard.form</field>
+        <field name="model">adealer.parts.excess.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Parts issued beyond the order">
+                <p>
+                    These parts were issued to the workshop in a larger quantity than the order lines have.
+                    The delivery note sells only the order lines, so the rest stays in the workshop unsold.
+                </p>
+                <field name="note" nolabel="1"/>
+                <p class="text-muted">
+                    Go back and add the parts to the order lines, or use "Return parts to stock" on the order.
+                    Finish anyway only if this is intended.
+                </p>
+                <footer>
+                    <button help="Close the window and fix the order first." string="Go back to the order" special="cancel" class="btn-primary"/>
+                    <button help="Finish the repair order as it is; the extra parts stay in the workshop." name="action_finish_anyway" type="object"
+                            string="Finish anyway" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

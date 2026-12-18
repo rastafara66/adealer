@@ -19,6 +19,8 @@ from . import service
 from . import barcode_scan
 from . import service_request
 from . import document_chain
+# Видача ЗЧ у цех ↔ продаж: після document_chain — перевизначає action_repair_end і рядки видаткової.
+from . import parts_issue
 from . import stock
 from . import ir_http
 from . import vehicle_import

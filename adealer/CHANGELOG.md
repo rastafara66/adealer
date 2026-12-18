@@ -3,6 +3,29 @@
 Усі помітні зміни модуля. Версії у форматі `19.0.<x.y.z>`.
 All notable changes. Newest on top.
 
+## 20.0.1.23.0 — 2026-12-18
+
+### Added
+
+- Repair order: issued and sold quantity on each part line; surplus parts can be returned to the warehouse.
+- Наряд-замовлення: видано й продано в кожному рядку запчастин; зайве повертається на склад.
+- Delivery note from a repair order writes the parts off the stock; draft or cancel returns them.
+- Видаткова з наряду списує запчастини зі складу; чернетка чи скасування повертає їх.
+- Report "Issued parts not sold".
+- Звіт «Видані запчастини не продано».
+
+### Changed
+
+- A second parts issue or delivery note from a repair order takes only the difference.
+- Друга видача запчастин чи видаткова з наряду бере лише різницю.
+- A repair order created from a sale order takes over its delivery; the delivery note from the repair order invoices the sale order.
+- Наряд, створений із замовлення покупця, бере на себе його відвантаження; видаткова з наряду закриває замовлення.
+
+### Fixed
+
+- Bug fixes.
+- Виправлено помилки.
+
 ## 20.0.1.22.0 – 20.0.1.22.1 — 2026-11-05
 
 ### Changed

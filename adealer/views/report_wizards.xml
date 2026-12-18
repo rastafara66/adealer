@@ -595,4 +595,64 @@
         <field name="target">current</field>
         <field name="context">{'default_report_type': 'turnover'}</field>
     </record>
+
+    <!-- Issued parts not sold (18.12.2026) -->
+    <record id="view_report_ready_issued_parts" model="ir.ui.view">
+        <field name="name">adealer.report.ready.issued_parts</field>
+        <field name="model">adealer.report.wizard</field>
+        <field name="priority">26</field>
+        <field name="arch" type="xml">
+            <form string="Issued parts not sold" class="adealer-report">
+                <sheet>
+                    <h2 class="adealer-report__title">Issued parts not sold</h2>
+                    <p class="text-muted">
+                        Parts issued to the workshop for a repair order and not sold in its delivery notes, and the other way round.
+                        The period selects the repair order date; issues and sales are taken as of now.
+                    </p>
+                    <div class="adealer-report__params">
+                        <group col="4">
+                            <field name="report_type" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                            <label for="date_from" string="Period from"/>
+                            <div class="o_row adealer-period">
+                                <field name="date_from" nolabel="1"/>
+                                <span class="mx-1">to</span>
+                                <field name="date_to" nolabel="1"/>
+                            </div>
+                            <field name="partner_id" string="Customer" options="{'no_create': True}" placeholder="All"/>
+                            <field name="vehicle_id" options="{'no_create': True}" placeholder="All"/>
+                            <field name="product_id" string="Part" options="{'no_create': True}" placeholder="All"/>
+                        </group>
+                        <button help="Build the report with the options above. The previous result is replaced." name="action_generate" type="object" string="Generate" class="btn-primary mb-2"/>
+                    </div>
+                    <field name="line_ids" nolabel="1">
+                        <list create="0" delete="0" edit="0" limit="200"
+                              decoration-bf="line_type == 'total'">
+                            <field name="line_type" column_invisible="1"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="res_id" column_invisible="1"/>
+                            <field name="date"/>
+                            <field name="name" string="Order"/>
+                            <field name="ref2" string="Part"/>
+                            <field name="qty" string="In the order"/>
+                            <field name="qty2" string="Issued"/>
+                            <field name="qty3" string="Sold"/>
+                            <field name="ref3" string="Difference"/>
+                            <field name="state" string="Status"/>
+                            <button help="Open the document of this line." name="action_open" type="object" icon="open_in_new"
+                                    title="Open order" invisible="not res_id"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_report_ready_issued_parts" model="ir.actions.act_window">
+        <field name="name">Issued parts not sold</field>
+        <field name="res_model">adealer.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_report_ready_issued_parts"/>
+        <field name="target">current</field>
+        <field name="context">{'default_report_type': 'issued_parts'}</field>
+    </record>
 </odoo>

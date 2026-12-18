@@ -4,6 +4,9 @@
 from datetime import datetime, time, timedelta
 
 from odoo import models, fields, api, _
+from odoo.tools.float_utils import float_is_zero, float_repr as _float_repr
+
+from .uom_util import uom_rounding
 
 
 class PartnerBalanceWizard(models.TransientModel):
@@ -212,6 +215,7 @@ class AdealerReportWizard(models.TransientModel):
         ('abc_sales', 'ABC analysis of sales'),
         ('abc_customers', 'ABC analysis of customers'),
         ('turnover', 'Stock turnover'),
+        ('issued_parts', 'Issued parts not sold'),
     ], required=True, default='sales',
                                    help='Which report to build.')
     date_from = fields.Date(
@@ -373,6 +377,45 @@ class AdealerReportWizard(models.TransientModel):
                          'state': labels.get(ro.state, ro.state),
                          'res_model': 'repair.order', 'res_id': ro.id})
         rows.append({'line_type': 'total', 'name': _('Total'), 'amount': tsum})
+        return rows
+
+    def _gen_issued_parts(self):  # noqa: C901
+        """Видано в цех ≠ продано, по наряду й запчастині (18.12.2026).
+
+        Період відбирає дату наряду; видача й продаж беруться всі, тобто стан — на момент
+        формування (урок звіту 1С «Видані ЗЧ без актів»: продаж, обмежений періодом,
+        показував закриті наряди незакритими). «Продано, не видано» — лише в нарядах, де
+        видачею в цех користувались: хто продає зі складу без видачі, той розбіжності не має.
+        """
+        rows, t_issued, t_sold = [], 0.0, 0.0
+        labels = state_labels(self.env, 'repair.order')
+        orders = self.env['repair.order'].search(self._repair_domain(),
+                                                 order='schedule_date, id')
+        for ro in orders:
+            issued = ro._parts_stock_state()[0]
+            sold = ro._parts_sold()
+            ordered = ro._parts_ordered()
+            used = any(q for q in issued.values())
+            for product in sorted(set(issued) | (set(sold) if used else set()),
+                                  key=lambda p: p.display_name):
+                if self.product_id and product != self.product_id:
+                    continue
+                i, s_, o = issued.get(product, 0.0), sold.get(product, 0.0), ordered.get(product, 0.0)
+                rnd = uom_rounding(product.uom_id)
+                if float_is_zero(i - s_, precision_rounding=rnd):
+                    continue
+                if i > s_:
+                    what = _('Issued, not sold: %s') % _float_repr(i - s_, 2).rstrip('0').rstrip('.')
+                else:
+                    what = _('Sold, not issued: %s') % _float_repr(s_ - i, 2).rstrip('0').rstrip('.')
+                t_issued += i
+                t_sold += s_
+                rows.append({'line_type': 'row', 'date': ro.schedule_date,
+                             'name': ro.name, 'ref2': product.display_name,
+                             'ref3': what, 'qty': o, 'qty2': i, 'qty3': s_,
+                             'state': labels.get(ro.state, ro.state),
+                             'res_model': 'repair.order', 'res_id': ro.id})
+        rows.append({'line_type': 'total', 'name': _('Total'), 'qty2': t_issued, 'qty3': t_sold})
         return rows
 
     def _gen_advisors(self):
@@ -550,6 +593,10 @@ class AdealerReportWizardLine(models.TransientModel):
                         help='Status of the document.')
     qty = fields.Float('Qty', digits=(16, 2),
                        help='Quantity.')
+    qty2 = fields.Float('Qty 2', digits=(16, 2),
+                        help='Second quantity; its meaning depends on the report (issued).')
+    qty3 = fields.Float('Qty 3', digits=(16, 2),
+                        help='Third quantity; its meaning depends on the report (sold).')
     currency_id = fields.Many2one('res.currency',
                                   help='Currency of the amounts.')
     amount = fields.Monetary('Amount', currency_field='currency_id',

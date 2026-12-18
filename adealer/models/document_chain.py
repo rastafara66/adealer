@@ -8,8 +8,10 @@
 """
 from odoo import models, fields, api, _
 from odoo.exceptions import UserError
+from odoo.tools.float_utils import float_compare
 
 from .error_report import report_errors
+from .uom_util import uom_rounding
 
 
 class AccountMove(models.Model):
@@ -49,9 +51,29 @@ class RepairOrderChain(models.Model):
             order.picking_count = len(order.picking_ids)
 
     # ---------- рахунки / видаткові / акти (account.move) ----------
-    def _chain_invoice_lines(self, mode):
-        """mode: 'goods' | 'services' | 'all'."""
+    def _chain_billed(self):
+        """Що вже є в документах продажу наряду, по товару (в одиниці рядка документа):
+        проведені видаткові й акти мінус кредит-ноти, плюс ще не проведені видаткові й
+        акти. Проформа («Рахунок») нічого не продає, поки її не провели."""
         self.ensure_one()
+        res = {}
+        for line in self._parts_sale_lines(states=('posted', 'draft')):
+            move = line.move_id
+            if move.state == 'draft' and move.repair_doc_kind not in ('goods', 'services'):
+                continue
+            sign = -1 if move.move_type == 'out_refund' else 1
+            res[line.product_id] = res.get(line.product_id, 0.0) + sign * line.quantity
+        return res
+
+    def _chain_invoice_lines(self, mode):
+        """mode: 'goods' | 'services' | 'all'.
+
+        🔴 Видаткова й акт беруть лише РІЗНИЦЮ «у наряді − уже в документах» (18.12.2026):
+        до того друга видаткова брала рядки цілком, і те саме продавалось двічі.
+        Проформа ('all') — завжди весь наряд: це рахунок на оплату, а не продаж."""
+        self.ensure_one()
+        billed = dict(self._chain_billed()) if mode != 'all' else {}
+        sale_lines = self.source_sale_order_id.order_line
         lines = []
         for op in self.operations:
             if not op.product_id:
@@ -61,12 +83,30 @@ class RepairOrderChain(models.Model):
                 continue
             if mode == 'services' and not is_service:
                 continue
-            lines.append((0, 0, {
+            qty = op.product_uom_qty
+            if mode != 'all':
+                done = billed.get(op.product_id, 0.0)
+                take = min(max(done, 0.0), qty)
+                billed[op.product_id] = done - take
+                qty -= take
+                if float_compare(qty, 0.0, precision_rounding=(
+                        uom_rounding(op.product_id.uom_id))) <= 0:
+                    continue
+            vals = {
                 'product_id': op.product_id.id,
-                'quantity': op.product_uom_qty,
+                'quantity': qty,
                 'price_unit': op.price_unit,
+                'discount': op.discount,
                 'tax_ids': [(6, 0, op.tax_id.ids)],
-            }))
+            }
+            if op.product_uom:
+                vals['product_uom_id'] = op.product_uom.id
+            # Наряд із замовлення покупця: рядок видаткової закриває рядок замовлення, інакше
+            # замовлення назавжди лишається «до виставлення рахунку».
+            sol = sale_lines.filtered(lambda s: s.product_id == op.product_id)[:1]
+            if sol and mode != 'all':
+                vals['sale_line_ids'] = [(6, 0, sol.ids)]
+            lines.append((0, 0, vals))
         return lines
 
     def _build_chain_move(self, mode, label, post=False, silent=False):
@@ -83,6 +123,14 @@ class RepairOrderChain(models.Model):
         if not lines:
             if silent:
                 return self.env['account.move']
+            if mode != 'all' and self._chain_invoice_lines('all'):
+                raise UserError(_(
+                    "Everything on order %(name)s for the '%(label)s' document is already in "
+                    "its documents: %(docs)s. A second document would sell the same lines "
+                    "twice. To sell more, add the lines to the order first.") % {
+                        'name': self.name, 'label': label,
+                        'docs': ", ".join(self.invoice_ids.filtered(
+                            lambda m: m.state != 'cancel').mapped('display_name')) or '—'})
             raise UserError(
                 _("Order %(name)s has no lines for the '%(label)s' document. Fill in "
                   "the matching lines (parts for a delivery note, labour for an act) "
@@ -94,6 +142,8 @@ class RepairOrderChain(models.Model):
             'invoice_origin': self.name,
             'ref': '%s %s' % (label, self.name),
             'source_repair_order_id': self.id,
+            'repair_doc_kind': {'all': 'proforma', 'goods': 'goods',
+                                'services': 'services'}[mode],
             'invoice_line_ids': lines,
         })
         # 🔴 Зв'язок пишемо ТУТ, а не лише типованим полем. Інакше структура
@@ -163,9 +213,10 @@ class RepairOrderChain(models.Model):
         """Внутрішнє переміщення складських ЗЧ наряду зі складу в ремонтну зону
         (створюється і проводиться для нового наряду). Повертає picking або False."""
         self.ensure_one()
-        goods = self.operations.filtered(
-            lambda o: o.product_id and o.product_id.type != 'service' and o.product_id.is_storable)
-        if not goods:
+        # 🔴 Лише те, що ще не видано і не чекає в непроведеному переміщенні (18.12.2026):
+        # до того кожне натискання видавало всі рядки наряду ще раз.
+        to_issue = self._parts_to_issue()
+        if not to_issue:
             return False
         warehouse = self.env['stock.warehouse'].search(
             [('company_id', '=', self.company_id.id)], limit=1)
@@ -179,27 +230,7 @@ class RepairOrderChain(models.Model):
                               "Open the warehouse and set its internal transfer type."))
         src = warehouse.lot_stock_id
         dest = self._service_location(warehouse)
-        moves = []
-        for op in goods:
-            uom = op.product_uom or op.product_id.uom_id
-            moves.append((0, 0, {
-                'product_id': op.product_id.id,
-                'product_uom_qty': op.product_uom_qty,
-                'product_uom': uom.id,
-                'location_id': src.id,
-                'location_dest_id': dest.id,
-            }))
-        picking = self.env['stock.picking'].create({
-            'picking_type_id': ptype.id,
-            'origin': self.name,
-            'source_repair_order_id': self.id,
-            'location_id': src.id,
-            'location_dest_id': dest.id,
-            'move_ids': moves,
-        })
-        picking.action_confirm()
-        self.env['adealer.doc.link'].link(self, picking, 'basis')
-        return picking
+        return self._parts_picking(ptype, src, dest, to_issue, validate=False)
 
     @report_errors('chain_issue_parts')
     def action_issue_parts(self):
@@ -207,8 +238,7 @@ class RepairOrderChain(models.Model):
         self.ensure_one()
         picking = self._issue_parts_picking()
         if not picking:
-            raise UserError(_("Order %s has no stock parts to issue. Fill in the parts "
-                              "lines with stocked products first.") % self.name)
+            raise UserError(self._format_parts_nothing_to_issue())
         return {
             'type': 'ir.actions.act_window',
             'name': _('Issue parts to the workshop'),
