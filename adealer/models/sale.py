@@ -1,6 +1,8 @@
 from odoo import models, fields, api, _
 from odoo.exceptions import UserError
 
+from .uom_util import sale_line_uom  # unit of a sale order line in every series
+
 
 class SaleOrder(models.Model):
     _inherit = 'sale.order'
@@ -61,7 +63,7 @@ class SaleOrder(models.Model):
             operations.append((0, 0, {
                 'product_id': line.product_id.id,
                 'product_uom_qty': line.product_uom_qty,
-                'product_uom': line.product_uom_id.id,
+                'product_uom': sale_line_uom(line).id,
                 'price_unit': line.price_unit,
                 'tax_id': [(6, 0, line.tax_ids.ids)],
                 'currency_id': self.currency_id.id,
