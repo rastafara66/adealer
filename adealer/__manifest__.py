@@ -120,6 +120,7 @@ Key features:
         'views/vehicles.xml',
         'views/product_template.xml',
         'views/service.xml',
+        'views/parts_issue_views.xml',  # майстер «видано понад наряд» (після service.xml)
         'views/service_request.xml',  # <-- має бути ПІСЛЯ views.xml: перевизначає меню requests/request_calendar
         'views/service_booking.xml',  # попередній запис + пости + види ремонту
         'data/repair_stage_data.xml',  # стандартні стадії наряду (перед alfa_features)

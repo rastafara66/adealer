@@ -179,6 +179,23 @@ class RepairOrderPartsIssue(models.Model):
                 res[product] = rest
         return res
 
+    def _parts_nothing_to_issue_text(self):
+        """Чому видавати нічого: немає складських рядків — чи все вже видано / чекає."""
+        self.ensure_one()
+        if not self._parts_ordered():
+            return _("Order %s has no stock parts to issue. Fill in the parts "
+                     "lines with stocked products first.") % self.name
+        waiting = self.picking_ids.filtered(
+            lambda p: p.state not in ('done', 'cancel')
+            and p.location_dest_id == self._parts_zone(self._parts_warehouse()))
+        if waiting:
+            return _("Every stock part of order %(name)s is already issued or waiting in "
+                     "transfer %(pickings)s. Validate that transfer; to issue more, increase "
+                     "the quantity in the order line first.") % {
+                         'name': self.name, 'pickings': ", ".join(waiting.mapped('name'))}
+        return _("Every stock part of order %s is already issued to the workshop. To issue "
+                 "more, increase the quantity in the order line first.") % self.name
+
     # ---------- повернення невикористаного ----------
     def _parts_to_return(self):
         """Що повернути з цеху на склад: лежить у цеху понад те, що ще треба продати."""
@@ -193,16 +210,25 @@ class RepairOrderPartsIssue(models.Model):
                 res[product] = back
         return res
 
-    def _parts_picking(self, ptype, src, dest, quantities, validate=True):
-        """Переміщення наряду з рядками `quantities` {товар: кількість}; проведене."""
+    def _parts_picking(self, ptype, src, dest, quantities, validate=True, to_sale_lines=False):
+        """Переміщення наряду з рядками `quantities` {товар: кількість}; проведене.
+        `to_sale_lines` — прив'язати рухи до рядків замовлення-джерела: тоді замовлення
+        бачить відвантажене (qty_delivered), як при штатному відвантаженні."""
         self.ensure_one()
-        moves = [(0, 0, {
-            'product_id': product.id,
-            'product_uom_qty': qty,
-            'product_uom': product.uom_id.id,
-            'location_id': src.id,
-            'location_dest_id': dest.id,
-        }) for product, qty in quantities.items()]
+        sale_lines = self.source_sale_order_id.order_line if to_sale_lines else False
+        moves = []
+        for product, qty in quantities.items():
+            vals = {
+                'product_id': product.id,
+                'product_uom_qty': qty,
+                'product_uom': product.uom_id.id,
+                'location_id': src.id,
+                'location_dest_id': dest.id,
+            }
+            sol = sale_lines and sale_lines.filtered(lambda l: l.product_id == product)[:1]
+            if sol:
+                vals['sale_line_id'] = sol.id
+            moves.append((0, 0, vals))
         picking = self.env['stock.picking'].create({
             'picking_type_id': ptype.id,
             'origin': self.name,
@@ -277,11 +303,13 @@ class RepairOrderPartsIssue(models.Model):
             ptype_out = warehouse.out_type_id
             ptype_in = warehouse.in_type_id
             if from_zone:
-                order._parts_picking(ptype_out, zone, customers, from_zone)
+                order._parts_picking(ptype_out, zone, customers, from_zone, to_sale_lines=True)
             if from_stock:
-                order._parts_picking(ptype_out, warehouse.lot_stock_id, customers, from_stock)
+                order._parts_picking(ptype_out, warehouse.lot_stock_id, customers, from_stock,
+                                     to_sale_lines=True)
             if back:
-                order._parts_picking(ptype_in, customers, warehouse.lot_stock_id, back)
+                order._parts_picking(ptype_in, customers, warehouse.lot_stock_id, back,
+                                     to_sale_lines=True)
 
     # ---------- попередження: видано понад наряд ----------
     def _parts_excess(self):

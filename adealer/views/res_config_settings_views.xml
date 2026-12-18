@@ -31,6 +31,9 @@
                             <setting string="Auto-invoice when the repair order is done" help="When a repair order moves to 'Repaired', automatically create Act+Delivery note. Off — via buttons.">
                                 <field name="adealer_autopost_docs"/>
                             </setting>
+                            <setting string="Delivery notes write parts off the stock" help="Posting a delivery note of a repair order takes its parts off the stock: first those issued to the workshop for the order, the rest from the warehouse. Turn off only if another system keeps the stock.">
+                                <field name="adealer_parts_stock_sync"/>
+                            </setting>
                             <setting string="Show add-on hints" help="A short note on the vehicle, repair-order and part forms about what the paid 3A-dealer add-ons would add there. Each hint disappears by itself once that add-on is installed.">
                                 <field name="adealer_addon_hints"/>
                             </setting>

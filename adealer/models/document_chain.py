@@ -212,9 +212,10 @@ class RepairOrderChain(models.Model):
         """Внутрішнє переміщення складських ЗЧ наряду зі складу в ремонтну зону
         (створюється і проводиться для нового наряду). Повертає picking або False."""
         self.ensure_one()
-        goods = self.operations.filtered(
-            lambda o: o.product_id and o.product_id.type != 'service' and o.product_id.is_storable)
-        if not goods:
+        # 🔴 Лише те, що ще не видано і не чекає в непроведеному переміщенні (18.12.2026):
+        # до того кожне натискання видавало всі рядки наряду ще раз.
+        to_issue = self._parts_to_issue()
+        if not to_issue:
             return False
         warehouse = self.env['stock.warehouse'].search(
             [('company_id', '=', self.company_id.id)], limit=1)
@@ -228,27 +229,7 @@ class RepairOrderChain(models.Model):
                               "Open the warehouse and set its internal transfer type."))
         src = warehouse.lot_stock_id
         dest = self._service_location(warehouse)
-        moves = []
-        for op in goods:
-            uom = op.product_uom or op.product_id.uom_id
-            moves.append((0, 0, {
-                'product_id': op.product_id.id,
-                'product_uom_qty': op.product_uom_qty,
-                'product_uom': uom.id,
-                'location_id': src.id,
-                'location_dest_id': dest.id,
-            }))
-        picking = self.env['stock.picking'].create({
-            'picking_type_id': ptype.id,
-            'origin': self.name,
-            'source_repair_order_id': self.id,
-            'location_id': src.id,
-            'location_dest_id': dest.id,
-            'move_ids': moves,
-        })
-        picking.action_confirm()
-        self.env['adealer.doc.link'].link(self, picking, 'basis')
-        return picking
+        return self._parts_picking(ptype, src, dest, to_issue, validate=False)
 
     @report_errors('chain_issue_parts')
     def action_issue_parts(self):
@@ -256,8 +237,7 @@ class RepairOrderChain(models.Model):
         self.ensure_one()
         picking = self._issue_parts_picking()
         if not picking:
-            raise UserError(_("Order %s has no stock parts to issue. Fill in the parts "
-                              "lines with stocked products first.") % self.name)
+            raise UserError(self._parts_nothing_to_issue_text())
         return {
             'type': 'ir.actions.act_window',
             'name': _('Issue parts to the workshop'),

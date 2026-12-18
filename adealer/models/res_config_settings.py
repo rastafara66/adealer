@@ -3,6 +3,7 @@
 from odoo import api, fields, models, _
 
 from .error_report import DEFAULT_URL, PARAM_CONSENT, PARAM_URL
+from .parts_issue import PARAM_SYNC_OFF
 
 # Той самий ключ, що й `addon_hint.PARAM_HIDE`, але НЕ імпортований звідти:
 # `res_config_settings` завантажується першим, і будь-який імпорт з `addon_hint`
@@ -91,6 +92,13 @@ class ResConfigSettings(models.TransientModel):
         help="What to open after login for the CURRENT user. Automatic: a "
              "manager gets the 3A-dealer Home dashboard, an accountant gets the "
              "accounting app's home page if one is installed.")
+    adealer_parts_stock_sync = fields.Boolean(
+        string="Delivery notes write parts off the stock",
+        help="When a delivery note of a repair order is posted, its parts leave the stock: "
+             "first those issued to the workshop for this order, the rest from the warehouse. "
+             "Resetting or cancelling the delivery note brings them back. Turn off only if "
+             "another system keeps the stock (for example, a base migrated with summary "
+             "stock entries).")
     adealer_autopost_docs = fields.Boolean(
         string="Auto-invoice when the repair order is done",
         help="When a repair order moves to \"Repaired\", automatically create and post "
@@ -154,6 +162,8 @@ class ResConfigSettings(models.TransientModel):
         ICP.set_param('adealer.sidebar_enabled', self.adealer_sidebar_enabled)
         ICP.set_param('adealer.brand_logo_default', self.adealer_brand_logo_default)
         ICP.set_param('adealer.autopost_repair_docs', self.adealer_autopost_docs)
+        # Інвертовано: «параметра немає» = увімкнено (parts_issue.PARAM_SYNC_OFF).
+        ICP.set_param(PARAM_SYNC_OFF, not self.adealer_parts_stock_sync)
         ICP.set_param('adealer.dashboard_default_tab', self.adealer_dashboard_tab or 'showroom')
         # Зберігаємо ІНВЕРТОВАНО (hide_*): «параметра немає» має означати
         # «підказки показуються». Прямий прапорець показу зробив би кожну базу,
@@ -189,6 +199,7 @@ class ResConfigSettings(models.TransientModel):
             'adealer_brand_logo_default': ICP.get_param('adealer.brand_logo_default', 'True') in ('True', 'true', '1', True),
             'adealer_lang': self.env.user.lang,
             'adealer_autopost_docs': ICP.get_param('adealer.autopost_repair_docs') in ('True', 'true', '1', True),
+            'adealer_parts_stock_sync': ICP.get_param(PARAM_SYNC_OFF) not in ('True', 'true', '1'),
             'adealer_dashboard_tab': ICP.get_param('adealer.dashboard_default_tab', 'showroom'),
             'adealer_addon_hints': not (
                 ICP.get_param(PARAM_HIDE_HINTS) in ('True', 'true', '1', True)),
