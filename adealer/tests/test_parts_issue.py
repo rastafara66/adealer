@@ -6,6 +6,8 @@
 ті самі рядки вдруге, а замовлення покупця після видаткової з наряду лишалось «до
 виставлення рахунку». Кожен тест тут — червоний на тому коді.
 """
+from unittest.mock import patch
+
 from odoo.tests import TransactionCase, tagged
 
 
@@ -77,6 +79,48 @@ class TestPartsIssue(TransactionCase):
         self.assertEqual(self._stock_qty(), 8, "продане лишилось на складі (було: 10 і після продажу)")
         line = ro.operations.filtered(lambda l: l.product_id == self.part)
         self.assertEqual((line.qty_issued, line.qty_sold), (2, 2))
+
+    def _out(self, ro):
+        return self.env["stock.picking"].search([
+            ("source_repair_order_id", "=", ro.id), ("location_dest_id.usage", "=", "customer"),
+            ("state", "!=", "cancel")])
+
+    def test_question_on_validation_does_not_stop_the_write_off(self):
+        """«Склад — SMS» питає про повідомлення клієнтові з телефоном (під тестами Odoo це
+        вимкнено, тож підмінено сам гачок): списання лишалось непроведеним."""
+        ro = self._order(2)
+        question = {"type": "ir.actions.act_window", "res_model": "confirm.stock.sms"}
+        with patch.object(type(self.env["stock.picking"]), "_pre_action_done_hook",
+                          lambda picking: question):
+            ro._build_chain_move("goods", "Delivery note").action_post()
+        self.assertEqual(self._out(ro).mapped("state"), ["done"])
+        self.assertEqual(self._stock_qty(), 8)
+
+    def test_unfinished_write_off_is_replaced_not_doubled(self):
+        """Списання, що лишилось непроведеним у попередній версії, наступний документ заміняє."""
+        ro = self._order(2)
+        customers = self.env.ref("stock.stock_location_customers")
+        stuck = ro._parts_picking(self.wh.out_type_id, self.stock, customers, {self.part: 2},
+                                  validate=False)
+        ro._build_chain_move("goods", "Delivery note").action_post()
+        self.assertEqual(stuck.state, "cancel")
+        self.assertEqual(self._out(ro).mapped("state"), ["done"])
+        self.assertEqual(self._stock_qty(), 8)
+
+    def test_documents_stay_with_their_order(self):
+        """Odoo 20 обчислює однойменне поле ядра на всю пачку нарядів разом: документи
+        одного наряду діставались останньому."""
+        first, second = self._order(2), self._order(1)
+        note = first._build_chain_move("goods", "Delivery note")
+        note.action_post()
+        second.operations.filtered(lambda l: l.product_id == self.part).product_uom_qty = 3
+        (first | second).modified(["sale_order_id"])
+        self.env.flush_all()
+        self.env.invalidate_all()
+        self.assertEqual(note.source_repair_order_id, first)
+        self.assertEqual(first.invoice_ids, note)
+        self.assertFalse(second.invoice_ids)
+        self.assertFalse(self.env["repair.order"]._fields["invoice_ids"].compute)
 
     def test_sale_without_issue_writes_off_from_the_warehouse(self):
         ro = self._order(2)
@@ -166,6 +210,7 @@ class TestPartsIssue(TransactionCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual((rows.qty2, rows.qty3), (2, 0))
         ro._build_chain_move("goods", "Delivery note").action_post()
+        ro._build_chain_move("services", "Act").action_post()  # робота з акта — не запчастина
         wiz.action_generate()
         self.assertFalse(wiz.line_ids.filtered(lambda l: l.line_type == "row"),
                          "проданий наряд лишився у звіті")

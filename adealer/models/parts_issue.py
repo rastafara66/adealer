@@ -156,6 +156,9 @@ class RepairOrderPartsIssue(models.Model):
         self.ensure_one()
         res = defaultdict(float)
         for line in self._parts_sale_lines():
+            # той самий відбір, що й у «замовлено»: робота з акта — не запчастина
+            if line.product_id.type == 'service' or not line.product_id.is_storable:
+                continue
             mtype = line.move_id.move_type
             if mtype == 'out_invoice':
                 res[line.product_id] += self._line_qty(line)
@@ -241,8 +244,23 @@ class RepairOrderPartsIssue(models.Model):
             for mv in picking.move_ids:
                 mv.quantity = mv.product_uom_qty
                 mv.picked = True
-            picking.with_context(skip_backorder=True, cancel_backorder=True).button_validate()
-        return picking
+            # skip_sms: інакше «Склад — SMS» питає про повідомлення клієнтові з телефоном, і
+            # переміщення лишається непроведеним. Те саме — з будь-яким іншим запитанням
+            # при проведенні: рух повторює вже проведений документ, питати нема про що.
+            picking = picking.with_context(
+                skip_backorder=True, cancel_backorder=True, skip_sms=True)
+            picking.button_validate()
+            if picking.state != 'done':
+                picking._action_done()
+        return picking.with_context(self.env.context)
+
+    def _parts_unfinished_out(self):
+        """Переміщення «до клієнта» й «від клієнта» цього наряду, що лишились непроведеними."""
+        return self.env['stock.picking'].search([
+            ('source_repair_order_id', 'in', self.ids),
+            ('state', 'not in', ('done', 'cancel')),
+            '|', ('location_dest_id.usage', '=', 'customer'),
+            ('location_id.usage', '=', 'customer')])
 
     def action_return_parts(self):
         """Повернути на склад запчастини, видані в цех понад потрібне наряду."""
@@ -278,6 +296,9 @@ class RepairOrderPartsIssue(models.Model):
             warehouse = order._parts_warehouse()
             if not warehouse or not customers:
                 continue
+            # непроведене списання не рахується списаним: без скасування кожен наступний
+            # документ наряду створював би ще одне на ті самі запчастини
+            order._parts_unfinished_out().action_cancel()
             zone = order._parts_zone(warehouse)
             sold = order._parts_sold(with_refunds=False)
             _issued, in_zone, out, _pending = order._parts_stock_state()
