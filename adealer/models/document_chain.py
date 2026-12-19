@@ -33,8 +33,11 @@ class StockPicking(models.Model):
 class RepairOrderChain(models.Model):
     _inherit = 'repair.order'
 
+    # compute=None: в Odoo 20 однойменне поле ядра обчислюване (рахунки замовлення покупця, на всю
+    # пачку нарядів разом) — з успадкованим compute документи переходили до іншого наряду.
     invoice_ids = fields.One2many(
         'account.move', 'source_repair_order_id', string='Invoices/Delivery notes/Acts',
+        compute=None,
                                   help='Invoices, delivery notes and acts created from this repair order.')
     invoice_count = fields.Integer(compute='_compute_chain_counts',
                                    help='How many invoices, delivery notes and acts this repair order has.')

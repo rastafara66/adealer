@@ -43,4 +43,4 @@ access_dealer_car_color_usr,dealer.car.color.user,dealer.car.color,adealer.group
 access_dealer_car_complectation_usr,dealer.car.complectation.user,dealer.car.complectation,adealer.group_adealer_user,r,
 access_adealer_workplace_usr,adealer.workplace.user,adealer.workplace,adealer.group_adealer_user,r,
 access_adealer_repair_type_usr,adealer.repair_type.user,adealer.repair.type,adealer.group_adealer_user,r,
-access_adealer_parts_excess_wizard_user,adealer.parts.excess.wizard,adealer.parts.excess.wizard,base.group_user,crud,
+access_adealer_parts_excess_wizard_user,adealer.parts.excess.wizard,adealer.parts.excess.wizard,adealer.group_adealer_user,crud,

@@ -42,7 +42,7 @@
                     </page>
                     <page string="Parts" name="part_ops">
                         <field name="parts_issue_used" invisible="1"/>
-                        <div class="alert alert-warning" role="alert" invisible="not parts_excess_note">
+                        <div class="alert alert-warning text-wrap" role="alert" invisible="not parts_excess_note">
                             <strong>Issued to the workshop beyond the order.</strong>
                             These parts will not get into the delivery note: add them to the order lines or return them to the warehouse.
                             <field name="parts_excess_note" nolabel="1" readonly="1"/>
