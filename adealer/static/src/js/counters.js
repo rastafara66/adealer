@@ -5,7 +5,7 @@
  * The numbers come from `adealer.counters` (models/counters.py) in one request for all icons. They are
  * refreshed when another page is opened (at most once in 30 seconds) and every 5 minutes while the tab is visible.
  */
-import { Component, onMounted, onWillUnmount } from "@odoo/owl";
+import { Component, onMounted, onPatched, onWillUnmount } from "@odoo/owl";
 import { browser } from "@web/core/browser/browser";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
@@ -22,6 +22,7 @@ export class DealerCounters extends Component {
         this.action = useService("action");
         this.state = useReactive({ items: [] });
         this.loadedAt = 0;
+        this.shown = "";
         const onPage = () => {
             if (Date.now() - this.loadedAt > PAGE_PAUSE) {
                 this.load();
@@ -40,6 +41,15 @@ export class DealerCounters extends Component {
         onWillUnmount(() => {
             this.env.bus.removeEventListener("ACTION_MANAGER:UI-UPDATED", onPage);
             browser.clearInterval(timer);
+        });
+        // The icons come after the menu has measured its place (Odoo 18 and 19 measure it again only when the
+        // window is resized): without this they would lie on top of the menu on a narrow screen.
+        onPatched(() => {
+            const shown = this.state.items.map((item) => item.key + (item.count ? "+" : "")).join();
+            if (shown !== this.shown) {
+                this.shown = shown;
+                window.dispatchEvent(new Event("resize"));
+            }
         });
     }
 
