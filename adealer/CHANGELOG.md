@@ -3,6 +3,15 @@
 Усі помітні зміни модуля. Версії у форматі `19.0.<x.y.z>`.
 All notable changes. Newest on top.
 
+## 20.0.1.24.0 — 2026-12-27
+
+### Added
+
+- Counters in the top bar: new leads, service bookings for today, late repair orders, orders waiting for parts, late purchase orders, overdue debts. A click opens the list.
+- Лічильники у верхній панелі: нові заявки, записи на сьогодні, прострочені наряди, наряди, що чекають запчастин, прострочені постачання й борги. Натискання відкриває список.
+- Repair order: missing parts and their expected delivery.
+- Наряд: яких запчастин бракує і коли їх очікують.
+
 ## 20.0.1.23.0 – 20.0.1.23.2 — 2026-12-27
 
 ### Added

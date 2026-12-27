@@ -1,0 +1,19 @@
+/* Icons with counters in the top bar (js/counters.js). */
+.o-adealer-counters { display: flex; align-items: center; height: 100%; }
+.o-adealer-counter {
+    position: relative; display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 100%; min-height: 34px; padding: 0; border: none; background: transparent;
+    color: var(--NavBar-entry-color, inherit); cursor: pointer;
+}
+.o-adealer-counter:hover, .o-adealer-counter:focus-visible { color: var(--NavBar-entry-color--hover, inherit); }
+.o-adealer-counter:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+.o-adealer-counter svg { width: 20px; height: 20px; }
+.o-adealer-counter__badge {
+    position: absolute; top: 3px; right: 0; min-width: 16px; padding: 0 4px; border-radius: 8px;
+    font-size: 10px; font-weight: 700; line-height: 16px; text-align: center; white-space: nowrap;
+    background: #475569; color: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, .45);
+}
+.o-adealer-counter__badge--late { background: #c62828; }
+/* With all the add-ons there are eleven icons: on a narrower screen only those with a number stay. */
+@media (max-width: 1599.98px) { .o-adealer-counter--empty { display: none; } }
+@media (max-width: 767.98px) { .o-adealer-counters { display: none; } }

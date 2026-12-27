@@ -94,12 +94,16 @@ class RepairOrderPartsIssue(models.Model):
         """По товару: видано в цех (нетто), лежить у цеху, списано до клієнта (нетто),
         чекає видачі (переміщення в цех ще не проведене)."""
         self.ensure_one()
-        zone = self._parts_zone(self._parts_warehouse())
+        return self._parts_state_of(self._parts_moves(), self._parts_zone(self._parts_warehouse()))
+
+    @staticmethod
+    def _parts_state_of(moves, zone):
+        """Те саме з готових рухів: значок «чекають запчастин» рахує багато нарядів одним запитом."""
         issued = defaultdict(float)
         in_zone = defaultdict(float)
         out = defaultdict(float)
         pending = defaultdict(float)
-        for mv in self._parts_moves():
+        for mv in moves:
             product = mv.product_id
             src, dest = mv.location_id, mv.location_dest_id
             if mv.state == 'cancel':
