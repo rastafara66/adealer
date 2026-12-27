@@ -79,7 +79,7 @@ class RepairOrderPartsWaiting(models.Model):
         now = fields.Datetime.now()
         orders = self.search([
             ('company_id', 'in', self.env.companies.ids),
-            '|', ('state', 'in', ('confirmed', 'under_repair')),
+            '|', ('state', 'not in', ('draft', 'done', 'cancel')),
             '&', ('state', '=', 'draft'), ('schedule_date', '>=', now - timedelta(days=DRAFT_DAYS))])
         lines = self.env['repair.line'].search([
             ('repair_id', 'in', orders.ids), ('product_id.is_storable', '=', True)])
