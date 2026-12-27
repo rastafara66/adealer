@@ -7,6 +7,7 @@ import { CharField, charField } from "@web/views/fields/char/char_field";
 import { listView } from "@web/views/list/list_view";
 import { ListRenderer } from "@web/views/list/list_renderer";
 import { useService } from "@web/core/utils/hooks";
+import { iconAttrs } from "../icons";
 import { useReactive } from "../owl_compat";
 
 // Поле, за яким групування показується деревом, і модель груп.
@@ -31,6 +32,7 @@ const NO_ICON_OPEN = "fa-folder-open-o";
  */
 export class CategoryTreeListRenderer extends ListRenderer {
     static rowsTemplate = "adealer.CategoryTreeRows";
+    iconAttrs = iconAttrs;
 
     setup() {
         super.setup();
@@ -217,6 +219,7 @@ registry.category("views").add("adealer_category_tree_list", categoryTreeListVie
 /** Поле «Іконка» групи: сама іконка поруч із назвою класу Font Awesome. */
 export class FaIconField extends CharField {
     static template = "adealer.FaIconField";
+    iconAttrs = iconAttrs;
 }
 
 registry.category("fields").add("adealer_fa_icon", {
