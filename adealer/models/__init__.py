@@ -7,6 +7,7 @@ from . import maintenance
 from . import partner_child_cleanup_wizard
 from . import partner_import
 from . import ua_tax_ids  # перед partner: псевдонім `edrpou` читає правило звідти
+from . import ua_rate_day  # курс самого дня операції в обліку у гривні (Odoo 20)
 from . import partner
 from . import partner_import_wizard
 from . import product

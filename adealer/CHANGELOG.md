@@ -3,7 +3,7 @@
 Усі помітні зміни модуля. Версії у форматі `19.0.<x.y.z>`.
 All notable changes. Newest on top.
 
-## 20.0.1.23.0 – 20.0.1.23.1 — 2026-12-19
+## 20.0.1.23.0 – 20.0.1.23.2 — 2026-12-27
 
 ### Added
 
@@ -23,6 +23,8 @@ All notable changes. Newest on top.
 
 ### Fixed
 
+- Odoo 20, accounting in hryvnia: a document in a foreign currency uses the exchange rate of its own date.
+- Odoo 20, облік у гривні: документ у валюті — за курсом свого дня.
 - Bug fixes.
 - Виправлено помилки.
 
