@@ -172,7 +172,7 @@ class DealerCounters(models.AbstractModel):
              'view': 'adealer.view_counter_booking_list'},
             {'key': 'repairs', 'sequence': 30, 'title': _('Repair orders past the planned date'),
              'model': 'repair.order', 'menu': 'adealer.menu_maintenance', 'late': True,
-             'domain': [('state', 'in', ('confirmed', 'under_repair')), ('schedule_date', '<', start), companies],
+             'domain': [('state', 'not in', ('draft', 'done', 'cancel')), ('schedule_date', '<', start), companies],
              'view': 'adealer.view_counter_repair_list'},
         ]
         # Another system keeps the stock: the icon could never show anything.
