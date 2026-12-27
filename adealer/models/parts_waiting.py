@@ -12,7 +12,7 @@ to orders already in work first, then by planned date.
 from collections import defaultdict
 from datetime import timedelta
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.tools.float_utils import float_compare
 
 from .uom_util import uom_rounding
@@ -51,7 +51,7 @@ class RepairOrderPartsWaiting(models.Model):
             order.parts_supply_late = bool(found and found['late'])
             order.parts_expected = found['expected'] if found else False
             order.parts_missing_note = ', '.join(
-                _('%(product)s — %(qty)s', product=product.display_name, qty='%g' % round(qty, 3))
+                '%s — %g' % (product.display_name, round(qty, 3))
                 for product, qty in found['missing'].items()) if found else False
 
     def _search_parts_waiting(self, operator, value):
