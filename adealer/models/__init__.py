@@ -22,6 +22,7 @@ from . import service_request
 from . import document_chain
 # Видача ЗЧ у цех ↔ продаж: після document_chain — перевизначає action_repair_end і рядки видаткової.
 from . import parts_issue
+from . import parts_waiting
 from . import stock
 from . import ir_http
 from . import vehicle_import
@@ -55,3 +56,4 @@ from . import addon_hint
 # Після addon_hint: бере звідти канонічний перелік надбудов, щоб не заводити
 # другий список, який мовчки розійдеться з першим.
 from . import adealer_update
+from . import counters

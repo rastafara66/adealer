@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="adealer.Counters">
+        <div class="o-adealer-counters">
+            <t t-foreach="this.state.items" t-as="item" t-key="item.key">
+                <button type="button" t-att-class="'o-adealer-counter' + (item.count ? '' : ' o-adealer-counter--empty')"
+                        t-att-data-counter="item.key" t-att-title="item.title" t-att-aria-label="item.title"
+                        t-on-click="() => this.open(item.key)">
+                    <!-- Own drawings: the icon fonts of Odoo 18/19 and 20 differ. The outline comes with the counter. -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path t-att-d="item.icon"/>
+                    </svg>
+                    <span t-if="item.text" t-att-class="'o-adealer-counter__badge o-adealer-counter__badge--' + item.tone"
+                          t-out="item.text"/>
+                </button>
+            </t>
+        </div>
+    </t>
+</templates>

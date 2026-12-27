@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Lists behind the icons of the top bar (models/counters.py): why the document waits is a column, not a riddle. -->
+
+    <record id="view_counter_lead_list" model="ir.ui.view">
+        <field name="name">adealer.counter.lead.list</field>
+        <field name="model">crm.lead</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list string="New leads" default_order="create_date, id" create="0" import="0">
+                <field name="create_date" string="Received"/>
+                <field name="name" string="Lead"/>
+                <field name="contact_name" string="Contact" optional="show"/>
+                <field name="partner_id" string="Customer" optional="hide"/>
+                <field name="phone" optional="show"/>
+                <field name="dealer_car_id" optional="show"/>
+                <field name="source_id" optional="show"/>
+                <button name="action_adealer_take" type="object" string="Take" class="btn-secondary"
+                        help="Take the lead: you become its salesperson, and it leaves this list."/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_counter_booking_list" model="ir.ui.view">
+        <field name="name">adealer.counter.booking.list</field>
+        <field name="model">adealer.service.booking</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list string="Service bookings" default_order="appointment_datetime, id" create="0" import="0">
+                <field name="appointment_datetime" string="When"/>
+                <field name="workplace_id" string="Post" optional="show"/>
+                <field name="partner_id" string="Customer"/>
+                <field name="customer_name" optional="show"/>
+                <field name="phone" optional="show"/>
+                <field name="vehicle_id" string="Vehicle" optional="show"/>
+                <field name="requested_works" string="Requested works" optional="show"/>
+                <field name="employee_id" string="Mechanic" optional="show"/>
+                <field name="state" string="Status" widget="badge" decoration-info="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_counter_repair_list" model="ir.ui.view">
+        <field name="name">adealer.counter.repair.list</field>
+        <field name="model">repair.order</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list string="Repair orders" default_order="schedule_date, id" create="0" import="0">
+                <field name="name" string="Number"/>
+                <field name="schedule_date" string="Planned date" widget="remaining_days"/>
+                <field name="partner_id" string="Customer"/>
+                <field name="vehicle_id" string="Vehicle" optional="show"/>
+                <field name="service_advisor_id" string="Manager" optional="show"/>
+                <field name="mechanic_ids" string="Mechanics" widget="many2many_tags" optional="show"/>
+                <field name="amount_total" string="Amount" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" string="Status" widget="badge"
+                       decoration-info="state in ('draft','confirmed')" decoration-warning="state == 'under_repair'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_counter_parts_list" model="ir.ui.view">
+        <field name="name">adealer.counter.parts.list</field>
+        <field name="model">repair.order</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list string="Repair orders" default_order="schedule_date, id" create="0" import="0"
+                  decoration-danger="parts_supply_late">
+                <field name="name" string="Number"/>
+                <field name="schedule_date" string="Planned date" widget="date"/>
+                <field name="partner_id" string="Customer"/>
+                <field name="vehicle_id" string="Vehicle" optional="show"/>
+                <field name="parts_missing_note"/>
+                <field name="parts_expected" widget="date"/>
+                <field name="parts_supply_late" column_invisible="1"/>
+                <field name="service_advisor_id" string="Manager" optional="show"/>
+                <field name="state" string="Status" widget="badge"
+                       decoration-info="state in ('draft','confirmed')" decoration-warning="state == 'under_repair'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_counter_purchase_list" model="ir.ui.view">
+        <field name="name">adealer.counter.purchase.list</field>
+        <field name="model">purchase.order</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list string="Purchase orders" default_order="date_planned, id" create="0" import="0">
+                <field name="name" string="Number"/>
+                <field name="partner_id" string="Supplier"/>
+                <field name="date_order" string="Date" widget="date"/>
+                <field name="date_planned" string="Delivery date" widget="remaining_days"/>
+                <field name="partner_ref" string="Ext. ref." optional="hide"/>
+                <field name="user_id" string="Responsible" widget="many2one_avatar_user" optional="show"/>
+                <field name="amount_total" string="Amount" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_counter_debt_list" model="ir.ui.view">
+        <field name="name">adealer.counter.debt.list</field>
+        <field name="model">account.move</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list string="Overdue customer debts" default_order="invoice_date_due, id" create="0" import="0">
+                <field name="name" string="Number"/>
+                <field name="invoice_partner_display_name" string="Customer"/>
+                <field name="invoice_date" string="Date"/>
+                <field name="invoice_date_due" string="Payment due" widget="remaining_days"/>
+                <field name="invoice_user_id" string="Responsible" widget="many2one_avatar_user" optional="show"/>
+                <field name="amount_total" string="Amount" sum="Total"/>
+                <field name="amount_residual" string="Left to pay" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+</odoo>
