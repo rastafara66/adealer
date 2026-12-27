@@ -4,6 +4,7 @@ import { Component, onWillStart } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { _t } from "@web/core/l10n/translation";
+import { iconAttrs } from "../icons";
 import { declareProps, useReactive } from "../owl_compat";
 
 // Типи дашбордів (вкладки перемикача)
@@ -26,6 +27,7 @@ export class AdealerDashboard extends Component {
     setup() {
         this.orm = useService("orm");
         this.types = TYPES;
+        this.iconAttrs = iconAttrs;
         this.state = useReactive({
             // Порожньо, а не "showroom": першу вкладку називає СЕРВЕР за
             // налаштуванням (Налаштування → 3A-dealer). Інакше СТО щоразу

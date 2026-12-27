@@ -7,6 +7,7 @@ dispute, so reordering ICON_RULES shows up here instead of silently changing
 the icons of dozens of groups.
 """
 import importlib.util
+import re
 
 from lxml import etree
 
@@ -43,6 +44,17 @@ class TestProductCategoryIcon(TransactionCase):
         for name, icon in cases.items():
             with self.subTest(name=name):
                 self.assertEqual(icon_for_name(name), icon)
+
+    def test_every_icon_is_drawn_on_odoo_20(self):
+        # Odoo 20 has no Font Awesome: a name missing from icons.js leaves an empty place, without any error.
+        icons = open(file_path('adealer/static/src/js/icons.js'), encoding='utf-8').read()
+        known = set(re.findall(r'"(fa-[a-z0-9-]+)": "[a-z0-9_]+"', icons))
+        used = set()
+        for path in ('models/product_category.py', 'models/dashboard.py', 'static/src/js/dashboard/dashboard.js',
+                     'static/src/js/category_tree_list/category_tree_list.js'):
+            used |= set(re.findall(r'''["'](fa-[a-z0-9-]+)["']''', open(file_path('adealer/' + path), encoding='utf-8').read()))
+        self.assertGreater(len(used), 50)
+        self.assertFalse(used - known, 'no Odoo 20 name in icons.js')
 
     def test_latin_lookalikes_and_spaces(self):
         # Latin "i" inside a Cyrillic word, and a double space between words.
