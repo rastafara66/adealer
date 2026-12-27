@@ -13,6 +13,8 @@ PARAM_HIDE_HINTS = 'adealer.hide_addon_hints'
 #: 🔴 Живе тут, а не в parts_issue: імпорт parts_issue звідси підвантажував його раніше за
 #: service.py, і Odoo 19 не знаходив модель repair.line (18.12.2026).
 PARAM_SYNC_OFF = 'adealer.parts_stock_sync_off'
+#: Лічильники у верхній панелі (counters.py). Теж інвертовано: «немає» = показуються.
+PARAM_HIDE_COUNTERS = 'adealer.hide_counters'
 
 # Home page користувача -> дія (res.users.action_id)
 HOME_ACTIONS = {
@@ -133,6 +135,12 @@ class ResConfigSettings(models.TransientModel):
              "paid 3A-dealer add-ons would add there. A hint disappears by itself once "
              "that add-on is installed.")
 
+    adealer_counters = fields.Boolean(
+        string="Counters in the top bar",
+        help="Icons next to the bell: how many leads, service bookings, repair orders, "
+             "purchase orders and debts are waiting. Red means the time has passed. A click "
+             "opens the list. Sections hidden below hide their icons too.")
+
     # --- Прапорці показу розділів меню ---
     show_menu_vehicles = fields.Boolean("Vehicles and models",
                                         help='Show the Vehicles and models menu.')
@@ -172,6 +180,7 @@ class ResConfigSettings(models.TransientModel):
         # «підказки показуються». Прямий прапорець показу зробив би кожну базу,
         # оновлену зі старої версії, мовчки німою.
         ICP.set_param(PARAM_HIDE_HINTS, not self.adealer_addon_hints)
+        ICP.set_param(PARAM_HIDE_COUNTERS, not self.adealer_counters)
         if self.adealer_lang and self.adealer_lang != self.env.user.lang:
             self.env.user.lang = self.adealer_lang
         if self.adealer_home and self.adealer_home != 'none':
@@ -206,6 +215,7 @@ class ResConfigSettings(models.TransientModel):
             'adealer_dashboard_tab': ICP.get_param('adealer.dashboard_default_tab', 'showroom'),
             'adealer_addon_hints': not (
                 ICP.get_param(PARAM_HIDE_HINTS) in ('True', 'true', '1', True)),
+            'adealer_counters': ICP.get_param(PARAM_HIDE_COUNTERS) not in ('True', 'true', '1'),
         })
         for fname, xmlid in MENU_SECTIONS.items():
             menu = self.env.ref(xmlid, raise_if_not_found=False)

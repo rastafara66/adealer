@@ -50,7 +50,7 @@ Key features:
     'live_test_url': "https://demo-3adealer.aktiv.in.ua",
     'license': "LGPL-3",
     'category': 'Sales',
-    'version': '18.0.1.23.2',
+    'version': '18.0.1.24.0',
     'images': [
         # The first image is the card picture in the App Store listing. A
         # screenshot shrunk to a thumbnail reads as a grey smudge; the banner
@@ -137,6 +137,8 @@ Key features:
         'views/reports.xml',
         # Сканер штрихкодів у заказ-наряді, продажу й закупівлі.
         'views/barcode_scan_views.xml',
+        # Списки за значками верхньої панелі (models/counters.py).
+        'views/counters_views.xml',
         'data/cron.xml',
         # Навчальні тури вимкнено всім, хто вже є в базі (при кожному оновленні).
         'data/tours_off.xml',
@@ -158,6 +160,10 @@ Key features:
             'adealer/static/src/js/owl_compat.js',
             # Віджет сканера для Odoo 20 (у 18/19 — штатний з `barcodes`).
             'adealer/static/src/js/barcode_handler_field.js',
+            # Лічильники у верхній панелі (models/counters.py).
+            'adealer/static/src/css/counters.css',
+            'adealer/static/src/js/counters.js',
+            'adealer/static/src/xml/counters.xml',
             'adealer/static/src/js/adealer_sidebar.js',
             'adealer/static/src/xml/adealer_sidebar.xml',
             'adealer/static/src/js/dashboard/dashboard.js',
