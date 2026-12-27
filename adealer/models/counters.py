@@ -174,11 +174,14 @@ class DealerCounters(models.AbstractModel):
              'model': 'repair.order', 'menu': 'adealer.menu_maintenance', 'late': True,
              'domain': [('state', 'in', ('confirmed', 'under_repair')), ('schedule_date', '<', start), companies],
              'view': 'adealer.view_counter_repair_list'},
-            {'key': 'parts', 'sequence': 40, 'title': _('Repair orders waiting for parts'),
-             'model': 'repair.order', 'menu': 'adealer.menu_maintenance',
-             'domain': [('parts_waiting', '=', True)], 'late': [('parts_supply_late', '=', True)],
-             'view': 'adealer.view_counter_parts_list'},
         ]
+        # Another system keeps the stock: the icon could never show anything.
+        if self.env['repair.order']._parts_sync_enabled():
+            items.append({
+                'key': 'parts', 'sequence': 40, 'title': _('Repair orders waiting for parts'),
+                'model': 'repair.order', 'menu': 'adealer.menu_maintenance',
+                'domain': [('parts_waiting', '=', True)], 'late': [('parts_supply_late', '=', True)],
+                'view': 'adealer.view_counter_parts_list'})
         # The receipt status comes with purchase_stock, installed by Odoo itself for purchase + stock.
         if 'receipt_status' in self.env['purchase.order']._fields:
             items.append({

@@ -35,7 +35,7 @@ class RepairOrderPartsWaiting(models.Model):
              'the supplier has missed the delivery date, or the delivery is expected after '
              'the planned date.')
     parts_missing_note = fields.Char(
-        'Missing parts', compute='_compute_parts_waiting',
+        'What is missing', compute='_compute_parts_waiting',
         help='Which parts are missing in the warehouse and how many.')
     parts_expected = fields.Datetime(
         'Expected delivery', compute='_compute_parts_waiting',
@@ -45,13 +45,14 @@ class RepairOrderPartsWaiting(models.Model):
     @api.depends('state', 'schedule_date', 'operations.product_id', 'operations.product_uom_qty')
     def _compute_parts_waiting(self):
         shortages = self._parts_shortages() if any(self._ids) else {}
+        point = self.env['res.lang']._get_data(code=self.env.lang or 'en_US').decimal_point or '.'
         for order in self:
             found = shortages.get(order._origin.id)
             order.parts_waiting = bool(found)
             order.parts_supply_late = bool(found and found['late'])
             order.parts_expected = found['expected'] if found else False
             order.parts_missing_note = ', '.join(
-                '%s — %g' % (product.display_name, round(qty, 3))
+                '%s — %s' % (product.display_name, ('%g' % round(qty, 3)).replace('.', point))
                 for product, qty in found['missing'].items()) if found else False
 
     def _search_parts_waiting(self, operator, value):

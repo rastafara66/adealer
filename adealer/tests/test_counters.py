@@ -180,6 +180,11 @@ class TestPartsWaiting(CountersCase):
         order = self._order(3)
         self.assertEqual(self._waiting(order), order)
         self.assertEqual(order.parts_missing_note, 'Counter brake pads — 2')
+        self.env['res.lang'].search([('code', '=', 'en_US')]).decimal_point = ','
+        order.operations.product_uom_qty = 3.5
+        self.env.invalidate_all()
+        self.assertEqual(order.parts_missing_note, 'Counter brake pads — 2,5')
+        order.operations.product_uom_qty = 3
         self.assertFalse(order.parts_expected)
         self.assertFalse(order.parts_supply_late)
         self._stock(2)
@@ -234,8 +239,12 @@ class TestPartsWaiting(CountersCase):
 
     def test_stock_kept_by_another_system(self):
         order = self._order()
+        self.assertEqual(self._waiting(order), order)
         self.env['ir.config_parameter'].sudo().set_param('adealer.parts_stock_sync_off', True)
-        self.assertFalse(self._waiting(order))
+        self.env.invalidate_all()
+        self.assertFalse(order.parts_waiting)
+        self.assertFalse(self.env['repair.order'].search([('parts_waiting', '=', True)]))
+        self.assertIsNone(self._one('parts'), 'an icon that can never show anything is not needed')
 
     def test_purchase_past_the_delivery_date(self):
         waiting = self._purchase(days=5)

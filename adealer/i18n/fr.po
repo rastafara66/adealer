@@ -158,6 +158,12 @@ msgid ", TIN"
 msgstr ", NIF"
 
 #. module: adealer
+#. odoo-python
+#: code:addons/adealer/models/counters.py:0
+msgid ", overdue: %s"
+msgstr ", en retard : %s"
+
+#. module: adealer
 #: model:ir.model.fields.selection,name:adealer.selection__fleet_vehicle__transmission__10at
 msgid "10AT"
 msgstr "10AT"
@@ -208,6 +214,11 @@ msgstr "Paramètres 3A-dealer"
 #: model:ir.model,name:adealer.model_adealer_update
 msgid "3A-dealer version check"
 msgstr "Vérification de version 3A-dealer"
+
+#. module: adealer
+#: model:ir.model,name:adealer.model_adealer_counters
+msgid "3A-dealer: counters in the top bar"
+msgstr "3A-dealer : compteurs dans la barre supérieure"
 
 #. module: adealer
 #: model:ir.actions.server,name:adealer.ir_cron_adealer_update_check_ir_actions_server
@@ -732,6 +743,9 @@ msgstr "Également disponible pour 3A-dealer"
 #: model_terms:ir.ui.view,arch_db:adealer.report_repair_order
 #: model_terms:ir.ui.view,arch_db:adealer.report_vydatkova
 #: model_terms:ir.ui.view,arch_db:adealer.view_account_move_realiz_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_debt_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_purchase_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_repair_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_mechanic_output_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_purchase_order_journal_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_repair_order_journal_list
@@ -849,6 +863,13 @@ msgstr "Heure du rendez-vous plus la durée des travaux."
 #: model:ir.model.fields.selection,name:adealer.selection__adealer_service_booking__state__arrived
 msgid "Arrived"
 msgstr "Arrivé"
+
+#. module: adealer
+#. odoo-python
+#: code:addons/adealer/models/counters.py:0
+msgid ""
+"As soon as a document needs attention, the icon shows how many there are."
+msgstr "Dès qu'un document demande votre attention, l'icône en indique le nombre."
 
 #. module: adealer
 #: model_terms:ir.ui.view,arch_db:adealer.res_config_settings_view_form
@@ -1488,6 +1509,7 @@ msgstr "Confirmé"
 
 #. module: adealer
 #: model:ir.model,name:adealer.model_res_partner
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_lead_list
 msgid "Contact"
 msgstr "Contact"
 
@@ -1578,6 +1600,12 @@ msgstr "Contrepartie"
 #: model:ir.model.fields,field_description:adealer.field_partner_address_import_wizard__partner_type
 msgid "Counterparty type"
 msgstr "Type de contrepartie"
+
+#. module: adealer
+#: model:ir.model.fields,field_description:adealer.field_res_config_settings__adealer_counters
+#: model_terms:ir.ui.view,arch_db:adealer.res_config_settings_view_form
+msgid "Counters in the top bar"
+msgstr "Compteurs dans la barre supérieure"
 
 #. module: adealer
 #: model:ir.model.fields.selection,name:adealer.selection__dealer_car__body_type__coupe
@@ -1779,6 +1807,7 @@ msgid "Credit turnover: payments from customers, bills from suppliers."
 msgstr "Mouvements créditeurs : paiements des clients, factures des fournisseurs."
 
 #. module: adealer
+#: model:ir.model,name:adealer.model_res_currency
 #: model:ir.model.fields,field_description:adealer.field_adealer_report_wizard__currency_id
 #: model:ir.model.fields,field_description:adealer.field_adealer_report_wizard_line__currency_id
 #: model:ir.model.fields,field_description:adealer.field_dealer_car__currency_id
@@ -1833,6 +1862,11 @@ msgstr "Devise des prix."
 #: model:ir.model.fields,field_description:adealer.field_repair_order__partner_id
 #: model_terms:ir.ui.view,arch_db:adealer.view_account_move_realiz_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_account_move_realiz_search
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_booking_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_debt_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_lead_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_parts_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_repair_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_repair_order_journal_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_abc_customers
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_abc_sales
@@ -1947,6 +1981,8 @@ msgstr "Onglet du tableau de bord à l'ouverture"
 #: model:ir.model.fields,field_description:adealer.field_partner_balance_wizard_line__date
 #: model_terms:ir.ui.view,arch_db:adealer.report_akt_zvirky
 #: model_terms:ir.ui.view,arch_db:adealer.view_account_move_realiz_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_debt_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_purchase_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_mechanic_output_search
 #: model_terms:ir.ui.view,arch_db:adealer.view_purchase_order_journal_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_repair_order_journal_list
@@ -2068,6 +2104,11 @@ msgid "Delivered to customer"
 msgstr "Livré au client"
 
 #. module: adealer
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_purchase_list
+msgid "Delivery date"
+msgstr "Date de livraison"
+
+#. module: adealer
 #. odoo-python
 #: code:addons/adealer/models/doc_basis.py:0
 #: code:addons/adealer/models/document_chain.py:0
@@ -2165,6 +2206,7 @@ msgstr "Remise sur la ligne, en pourcentage."
 #: model:ir.model.fields,field_description:adealer.field_adealer_addon_hint_mixin__display_name
 #: model:ir.model.fields,field_description:adealer.field_adealer_app_update__display_name
 #: model:ir.model.fields,field_description:adealer.field_adealer_barcode_scan__display_name
+#: model:ir.model.fields,field_description:adealer.field_adealer_counters__display_name
 #: model:ir.model.fields,field_description:adealer.field_adealer_dashboard__display_name
 #: model:ir.model.fields,field_description:adealer.field_adealer_doc_basis__display_name
 #: model:ir.model.fields,field_description:adealer.field_adealer_doc_chain__display_name
@@ -2213,6 +2255,7 @@ msgstr "Remise sur la ligne, en pourcentage."
 #: model:ir.model.fields,field_description:adealer.field_repair_line__display_name
 #: model:ir.model.fields,field_description:adealer.field_repair_order__display_name
 #: model:ir.model.fields,field_description:adealer.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:adealer.field_res_currency__display_name
 #: model:ir.model.fields,field_description:adealer.field_res_partner__display_name
 #: model:ir.model.fields,field_description:adealer.field_res_partner_address_import__display_name
 #: model:ir.model.fields,field_description:adealer.field_res_partner_import__display_name
@@ -2581,7 +2624,13 @@ msgid "Excel file"
 msgstr "Fichier Excel"
 
 #. module: adealer
+#: model:ir.model.fields,field_description:adealer.field_repair_order__parts_expected
+msgid "Expected delivery"
+msgstr "Livraison prévue"
+
+#. module: adealer
 #: model_terms:ir.ui.view,arch_db:adealer.view_account_move_realiz_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_purchase_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_purchase_order_journal_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_purchases
 #: model_terms:ir.ui.view,arch_db:adealer.view_sale_order_journal_list
@@ -3061,6 +3110,7 @@ msgstr "Hydrogène"
 #: model:ir.model.fields,field_description:adealer.field_adealer_addon_hint_mixin__id
 #: model:ir.model.fields,field_description:adealer.field_adealer_app_update__id
 #: model:ir.model.fields,field_description:adealer.field_adealer_barcode_scan__id
+#: model:ir.model.fields,field_description:adealer.field_adealer_counters__id
 #: model:ir.model.fields,field_description:adealer.field_adealer_dashboard__id
 #: model:ir.model.fields,field_description:adealer.field_adealer_doc_basis__id
 #: model:ir.model.fields,field_description:adealer.field_adealer_doc_chain__id
@@ -3109,6 +3159,7 @@ msgstr "Hydrogène"
 #: model:ir.model.fields,field_description:adealer.field_repair_line__id
 #: model:ir.model.fields,field_description:adealer.field_repair_order__id
 #: model:ir.model.fields,field_description:adealer.field_res_config_settings__id
+#: model:ir.model.fields,field_description:adealer.field_res_currency__id
 #: model:ir.model.fields,field_description:adealer.field_res_partner__id
 #: model:ir.model.fields,field_description:adealer.field_res_partner_address_import__id
 #: model:ir.model.fields,field_description:adealer.field_res_partner_import__id
@@ -3131,6 +3182,22 @@ msgstr "Icône"
 #: model:ir.model.fields,help:adealer.field_dealer_car__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr "Icône pour indiquer une activité d'exception."
+
+#. module: adealer
+#: model:ir.model.fields,help:adealer.field_res_config_settings__adealer_counters
+msgid ""
+"Icons next to the bell: how many leads, service bookings, repair orders, "
+"purchase orders and debts are waiting. Red means the time has passed. A "
+"click opens the list. Sections hidden below hide their icons too."
+msgstr "Icônes à côté de la cloche : combien de pistes, de rendez-vous d'atelier, d'ordres de réparation, de commandes fournisseurs et de créances attendent. Le rouge signale un délai dépassé. Un clic ouvre la liste. Les sections masquées ci-dessous masquent aussi leurs icônes."
+
+#. module: adealer
+#: model_terms:ir.ui.view,arch_db:adealer.res_config_settings_view_form
+msgid ""
+"Icons next to the bell: leads, service bookings, repair orders, purchase "
+"orders and debts that are waiting. A click opens the list. Sections hidden "
+"below hide their icons too."
+msgstr "Icônes à côté de la cloche : pistes, rendez-vous d'atelier, ordres de réparation, commandes fournisseurs et créances en attente. Un clic ouvre la liste. Les sections masquées ci-dessous masquent aussi leurs icônes."
 
 #. module: adealer
 #: model:ir.model.fields,help:adealer.field_adealer_error_report__fingerprint
@@ -3598,6 +3665,7 @@ msgstr "Dernière version publiée"
 
 #. module: adealer
 #: model:ir.model,name:adealer.model_crm_lead
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_lead_list
 msgid "Lead"
 msgstr "Piste"
 
@@ -3618,6 +3686,11 @@ msgstr "Nombre de pistes"
 #: model:ir.model.fields.selection,name:adealer.selection__dealer_car__sliding_door__left
 msgid "Left"
 msgstr "Gauche"
+
+#. module: adealer
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_debt_list
+msgid "Left to pay"
+msgstr "Reste à payer"
 
 #. module: adealer
 #: model:ir.model.fields.selection,name:adealer.selection__partner_address_import_wizard__partner_type__company
@@ -3778,6 +3851,8 @@ msgstr "Demandes d'entretien"
 #: model:ir.model.fields,field_description:adealer.field_adealer_service_request__service_advisor_id
 #: model:ir.model.fields,field_description:adealer.field_repair_order__service_advisor_id
 #: model:res.groups,name:adealer.group_adealer_manager
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_parts_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_repair_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_service_request_search
 msgid "Manager"
 msgstr "Manager"
@@ -3834,6 +3909,7 @@ msgstr "Poids total autorisé en charge, comme sur le certificat d'immatriculati
 
 #. module: adealer
 #: model:ir.model.fields,field_description:adealer.field_adealer_service_booking__employee_id
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_booking_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_mechanic_output_search
 #: model_terms:ir.ui.view,arch_db:adealer.view_service_booking_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_service_booking_search
@@ -3852,6 +3928,7 @@ msgstr "Production du mécanicien"
 
 #. module: adealer
 #: model:ir.model.fields,field_description:adealer.field_repair_order__mechanic_ids
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_repair_list
 msgid "Mechanics"
 msgstr "Mécaniciens"
 
@@ -4033,6 +4110,17 @@ msgstr "Nouveau"
 #: model:ir.model.fields,help:adealer.field_dealer_organization__is_default
 msgid "New documents get this organisation. Only one can be the default."
 msgstr "Les nouveaux documents reçoivent cette organisation. Une seule peut être celle par défaut."
+
+#. module: adealer
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_lead_list
+msgid "New leads"
+msgstr "Nouvelles pistes"
+
+#. module: adealer
+#. odoo-python
+#: code:addons/adealer/models/counters.py:0
+msgid "New leads nobody has taken"
+msgstr "Nouvelles pistes que personne n'a prises"
 
 #. module: adealer
 #: model:ir.model.fields,help:adealer.field_dealer_car__condition
@@ -4246,6 +4334,12 @@ msgstr "Rien ne se crée sur la base de %(name)s.\n\nC'est voulu : la chaîne va
 
 #. module: adealer
 #. odoo-python
+#: code:addons/adealer/models/counters.py:0
+msgid "Nothing is waiting"
+msgstr "Rien n'est en attente"
+
+#. module: adealer
+#. odoo-python
 #: code:addons/adealer/models/parts_issue.py:0
 msgid ""
 "Nothing to return for order %s: every part in the workshop is still needed "
@@ -4270,6 +4364,10 @@ msgstr "Notifiée"
 #: model:ir.model.fields,field_description:adealer.field_adealer_service_booking__name
 #: model:ir.model.fields,field_description:adealer.field_adealer_service_request__name
 #: model_terms:ir.ui.view,arch_db:adealer.view_account_move_realiz_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_debt_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_parts_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_purchase_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_repair_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_purchase_order_journal_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_repair_order_journal_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_sale_order_journal_list
@@ -4770,6 +4868,13 @@ msgid "Output"
 msgstr "Production"
 
 #. module: adealer
+#. odoo-python
+#: code:addons/adealer/models/counters.py:0
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_debt_list
+msgid "Overdue customer debts"
+msgstr "Créances clients en retard"
+
+#. module: adealer
 #: model:ir.model.fields,field_description:adealer.field_dealer_service_campaign_line__partner_id
 msgid "Owner"
 msgstr "Détenteur"
@@ -4899,6 +5004,11 @@ msgid "Parts analog groups"
 msgstr "Groupes d'équivalents de pièces"
 
 #. module: adealer
+#: model:ir.model.fields,field_description:adealer.field_repair_order__parts_supply_late
+msgid "Parts are late"
+msgstr "Pièces en retard"
+
+#. module: adealer
 #: model:ir.model.fields,field_description:adealer.field_stock_picking__parts_arrival_notified
 msgid "Parts arrival notified"
 msgstr "Arrivée des pièces notifiée"
@@ -4996,6 +5106,11 @@ msgid "Payment"
 msgstr "Paiement"
 
 #. module: adealer
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_debt_list
+msgid "Payment due"
+msgstr "Échéance de paiement"
+
+#. module: adealer
 #: model:ir.model,name:adealer.model_account_payment
 msgid "Payments"
 msgstr "Paiements"
@@ -5081,6 +5196,12 @@ msgid "Planned"
 msgstr "Planifié"
 
 #. module: adealer
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_parts_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_repair_list
+msgid "Planned date"
+msgstr "Date prévue"
+
+#. module: adealer
 #: model:ir.model.fields,help:adealer.field_adealer_service_booking__state
 msgid ""
 "Planned, Confirmed, Arrived, Order created (a repair order was made from it)"
@@ -5098,6 +5219,7 @@ msgid "Plate number"
 msgstr "Numéro d'immatriculation"
 
 #. module: adealer
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_booking_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_service_booking_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_service_booking_search
 msgid "Post"
@@ -5305,9 +5427,16 @@ msgstr "Bon de commande"
 #. module: adealer
 #: model:ir.actions.act_window,name:adealer.action_window_purchase_orders
 #: model:ir.ui.menu,name:adealer.menu_purchase_orders
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_purchase_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_purchase_order_journal_list
 msgid "Purchase orders"
 msgstr "Commandes fournisseurs"
+
+#. module: adealer
+#. odoo-python
+#: code:addons/adealer/models/counters.py:0
+msgid "Purchase orders past the delivery date"
+msgstr "Commandes fournisseurs dont la date de livraison est dépassée"
 
 #. module: adealer
 #: model:ir.model.fields,field_description:adealer.field_dealer_car__purchase_price
@@ -5465,6 +5594,11 @@ msgid "Receive into stock"
 msgstr "Réceptionner en stock"
 
 #. module: adealer
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_lead_list
+msgid "Received"
+msgstr "Reçue le"
+
+#. module: adealer
 #: model_terms:ir.ui.view,arch_db:adealer.report_vydatkova
 msgid "Received by: _______________"
 msgstr "Reçu par : _______________"
@@ -5571,6 +5705,8 @@ msgstr "Historique des étapes des ordres de réparation"
 #: model:ir.model.fields,field_description:adealer.field_adealer_parts_excess_wizard__repair_ids
 #: model:ir.model.fields,field_description:adealer.field_fleet_vehicle__repair_order_ids
 #: model_terms:ir.ui.view,arch_db:adealer.sale_view_order_form_inherit
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_parts_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_repair_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_fleet_vehicle_form_service
 msgid "Repair orders"
 msgstr "Ordres de réparation"
@@ -5586,6 +5722,18 @@ msgstr "Ordres de réparation créés depuis cette commande client."
 #: code:addons/adealer/models/dashboard.py:0
 msgid "Repair orders in period"
 msgstr "Ordres de réparation sur la période"
+
+#. module: adealer
+#. odoo-python
+#: code:addons/adealer/models/counters.py:0
+msgid "Repair orders past the planned date"
+msgstr "Ordres de réparation dont la date prévue est dépassée"
+
+#. module: adealer
+#. odoo-python
+#: code:addons/adealer/models/counters.py:0
+msgid "Repair orders waiting for parts"
+msgstr "Ordres de réparation en attente de pièces"
 
 #. module: adealer
 #: model:ir.model,name:adealer.model_adealer_repair_type
@@ -5648,6 +5796,7 @@ msgstr "Numéro de la demande, attribué à l'enregistrement."
 
 #. module: adealer
 #: model:ir.model.fields,field_description:adealer.field_adealer_service_booking__requested_works
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_booking_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_service_booking_form
 #: model_terms:ir.ui.view,arch_db:adealer.view_service_booking_list
 msgid "Requested works"
@@ -5688,6 +5837,8 @@ msgstr "Réserver le véhicule pour un client. Seul un véhicule en stock peut �
 
 #. module: adealer
 #: model_terms:ir.ui.view,arch_db:adealer.view_account_move_realiz_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_debt_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_purchase_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_purchase_order_journal_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_repair_order_journal_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_sale_order_journal_list
@@ -5975,6 +6126,7 @@ msgstr "Rendez-vous d'atelier (réservation préalable)"
 #: model:ir.actions.act_window,name:adealer.action_service_bookings
 #: model:ir.actions.client,name:adealer.action_booking_board
 #: model:ir.ui.menu,name:adealer.menu_service_bookings
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_booking_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_service_booking_calendar
 #: model_terms:ir.ui.view,arch_db:adealer.view_service_booking_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_service_booking_search
@@ -5985,6 +6137,12 @@ msgstr "Rendez-vous d'atelier"
 #: model:ir.ui.menu,name:adealer.menu_service_booking_board
 msgid "Service bookings by post"
 msgstr "Rendez-vous d'atelier par poste"
+
+#. module: adealer
+#. odoo-python
+#: code:addons/adealer/models/counters.py:0
+msgid "Service bookings for today, not arrived yet"
+msgstr "Rendez-vous d'atelier du jour, client pas encore arrivé"
 
 #. module: adealer
 #: model:ir.actions.act_window,name:adealer.action_window_repair_calendar
@@ -6351,6 +6509,9 @@ msgstr "Relevé"
 #: model:ir.model.fields,field_description:adealer.field_dealer_service_campaign_line__state
 #: model:ir.model.fields,field_description:adealer.field_sale_order__state
 #: model_terms:ir.ui.view,arch_db:adealer.view_account_move_realiz_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_booking_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_parts_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_repair_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_dealer_car_search
 #: model_terms:ir.ui.view,arch_db:adealer.view_purchase_order_journal_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_repair_order_journal_list
@@ -6470,6 +6631,7 @@ msgstr "Somme des heures standard de toutes les lignes de main-d'œuvre de l'ord
 
 #. module: adealer
 #: model:ir.model.fields,field_description:adealer.field_dealer_car__supplier_id
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_purchase_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_purchase_order_journal_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_purchases
 msgid "Supplier"
@@ -6479,6 +6641,16 @@ msgstr "Fournisseur"
 #: model:ir.model.fields,field_description:adealer.field_dealer_car__tail_lift
 msgid "Tail lift"
 msgstr "Hayon élévateur"
+
+#. module: adealer
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_lead_list
+msgid "Take"
+msgstr "Prendre"
+
+#. module: adealer
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_lead_list
+msgid "Take the lead: you become its salesperson, and it leaves this list."
+msgstr "Prendre la piste : vous en devenez le vendeur et elle quitte cette liste."
 
 #. module: adealer
 #: model:ir.model.fields,field_description:adealer.field_dealer_organization__vat_code
@@ -6821,6 +6993,14 @@ msgid "The part the customer asked for."
 msgstr "La pièce demandée par le client."
 
 #. module: adealer
+#: model:ir.model.fields,help:adealer.field_repair_order__parts_supply_late
+msgid ""
+"The parts will not be here in time: the planned date of the order has come, "
+"the supplier has missed the delivery date, or the delivery is expected after"
+" the planned date."
+msgstr "Les pièces n'arriveront pas à temps : la date prévue de l'ordre est arrivée, le fournisseur a dépassé la date de livraison ou la livraison est attendue après la date prévue."
+
+#. module: adealer
 #: model:ir.model.fields,help:adealer.field_adealer_service_booking__workplace_id
 msgid "The post or bay the work is planned on."
 msgstr "Le poste sur lequel le travail est prévu."
@@ -7006,6 +7186,13 @@ msgid "The version of 3A-dealer installed in this database."
 msgstr "La version de 3A-dealer installée dans cette base."
 
 #. module: adealer
+#: model:ir.model.fields,help:adealer.field_repair_order__parts_waiting
+msgid ""
+"The warehouse does not have enough parts for this order, apart from those "
+"already issued to it or reserved for it."
+msgstr "L'entrepôt n'a pas assez de pièces pour cet ordre, hormis celles qui lui sont déjà remises ou réservées."
+
+#. module: adealer
 #: model_terms:ir.ui.view,arch_db:adealer.report_repair_act
 msgid "The works were carried out in full. The customer has no claims."
 msgstr "Les travaux ont été réalisés intégralement. Le client n'a aucune réclamation."
@@ -7122,6 +7309,8 @@ msgstr "Stock principal par quantité"
 #: code:addons/adealer/models/report_wizards.py:0
 #: model:ir.model.fields.selection,name:adealer.selection__adealer_report_wizard_line__line_type__total
 #: model_terms:ir.ui.view,arch_db:adealer.view_account_move_realiz_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_debt_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_purchase_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_purchase_order_journal_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_repair_order_journal_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_sale_order_journal_list
@@ -7477,6 +7666,9 @@ msgstr "Valeur du dernier code-barres scanné."
 #: model_terms:ir.ui.view,arch_db:adealer.crm_lead_view_search_dealer_car
 #: model_terms:ir.ui.view,arch_db:adealer.crm_lead_view_search_leads_dealer_car
 #: model_terms:ir.ui.view,arch_db:adealer.view_account_move_realiz_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_booking_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_parts_list
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_repair_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_repair_order_journal_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_orders
 #: model_terms:ir.ui.view,arch_db:adealer.view_report_ready_repairs
@@ -7730,6 +7922,11 @@ msgid "WH Name 3A"
 msgstr "Nom de l'entrepôt 3A"
 
 #. module: adealer
+#: model:ir.model.fields,field_description:adealer.field_repair_order__parts_waiting
+msgid "Waiting for parts"
+msgstr "En attente de pièces"
+
+#. module: adealer
 #: model:ir.model.fields.selection,name:adealer.selection__dealer_service_campaign__campaign_type__warranty
 msgid "Warranty"
 msgstr "Garantie"
@@ -7764,6 +7961,11 @@ msgstr "Poids"
 #: model_terms:ir.ui.view,arch_db:adealer.adealer_error_report_view_form
 msgid "What gets sent"
 msgstr "Ce qui est envoyé"
+
+#. module: adealer
+#: model:ir.model.fields,field_description:adealer.field_repair_order__parts_missing_note
+msgid "What is missing"
+msgstr "Ce qui manque"
 
 #. module: adealer
 #: model:ir.model.fields,help:adealer.field_partner_balance_wizard_line__balance
@@ -7875,6 +8077,7 @@ msgstr "Que faisiez-vous quand c'est arrivé ? Envoyé tel que saisi — ne coll
 #. module: adealer
 #. odoo-python
 #: code:addons/adealer/models/dashboard.py:0
+#: model_terms:ir.ui.view,arch_db:adealer.view_counter_booking_list
 #: model_terms:ir.ui.view,arch_db:adealer.view_service_booking_list
 msgid "When"
 msgstr "Quand"
@@ -7903,6 +8106,13 @@ msgid ""
 "When a repair order moves to 'Repaired', automatically create Act+Delivery "
 "note. Off — via buttons."
 msgstr "Quand un ordre de réparation passe à « Réparé », créer automatiquement procès-verbal et bon de livraison. Désactivé — via les boutons."
+
+#. module: adealer
+#: model:ir.model.fields,help:adealer.field_repair_order__parts_expected
+msgid ""
+"When all the missing parts should be here, by the purchase orders. Empty: at"
+" least one of them is not ordered."
+msgstr "Quand toutes les pièces manquantes devraient être là, d'après les commandes fournisseurs. Vide : au moins une d'elles n'est pas commandée."
 
 #. module: adealer
 #: model_terms:ir.actions.act_window,help:adealer.adealer_error_report_action
@@ -8046,6 +8256,11 @@ msgstr "Le document à créer. Seuls ceux autorisés pour cette base sont propos
 #: model:ir.model.fields,help:adealer.field_stock_picking__organization_id
 msgid "Which of your organisations the document belongs to."
 msgstr "Laquelle de vos organisations détient le document."
+
+#. module: adealer
+#: model:ir.model.fields,help:adealer.field_repair_order__parts_missing_note
+msgid "Which parts are missing in the warehouse and how many."
+msgstr "Quelles pièces manquent dans l'entrepôt et combien."
 
 #. module: adealer
 #: model:ir.model.fields,help:adealer.field_adealer_report_wizard__report_type
@@ -8375,6 +8590,12 @@ msgstr "commande %s"
 #: code:addons/adealer/models/stock.py:0
 msgid "order No.%s"
 msgstr "commande N°%s"
+
+#. module: adealer
+#. odoo-python
+#: code:addons/adealer/models/counters.py:0
+msgid "parts_waiting"
+msgstr "parts_waiting"
 
 #. module: adealer
 #: model_terms:ir.ui.view,arch_db:adealer.report_dovirenist
