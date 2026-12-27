@@ -158,6 +158,7 @@ Key features:
             'adealer/static/src/js/custom.js',
             # OWL 2 (Odoo 18/19) і OWL 3 (Odoo 20) — той самий JS; див. сам файл.
             'adealer/static/src/js/owl_compat.js',
+            'adealer/static/src/js/icons.js',
             # Віджет сканера для Odoo 20 (у 18/19 — штатний з `barcodes`).
             'adealer/static/src/js/barcode_handler_field.js',
             # Лічильники у верхній панелі (models/counters.py).

@@ -12,6 +12,11 @@ All notable changes. Newest on top.
 - Repair order: missing parts and their expected delivery.
 - Наряд: яких запчастин бракує і коли їх очікують.
 
+### Fixed
+
+- Bug fixes.
+- Виправлено помилки.
+
 ## 20.0.1.23.0 – 20.0.1.23.2 — 2026-12-27
 
 ### Added

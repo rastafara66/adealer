@@ -9,7 +9,7 @@
                             class="adealer-dash__type btn"
                             t-att-class="{ 'adealer-dash__type--active': this.state.type === tp.id }"
                             t-on-click="() => this.setType(tp.id)">
-                        <i class="fa" t-att-class="tp.icon"/>
+                        <i t-att="this.iconAttrs(tp.icon)"/>
                         <span t-out="tp.label"/>
                     </button>
                 </div>
@@ -35,7 +35,7 @@
                 <!-- KPI-плитки -->
                 <div class="adealer-dash__kpis">
                     <div t-foreach="this.state.data.kpis" t-as="k" t-key="k_index" class="adealer-dash__kpi">
-                        <div class="adealer-dash__kpi-icon"><i class="fa" t-att-class="k.icon"/></div>
+                        <div class="adealer-dash__kpi-icon"><i t-att="this.iconAttrs(k.icon)"/></div>
                         <div class="adealer-dash__kpi-body">
                             <div class="adealer-dash__kpi-value" t-out="this.fmtKpi(k)"/>
                             <div class="adealer-dash__kpi-label" t-out="k.label"/>
